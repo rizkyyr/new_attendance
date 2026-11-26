@@ -183,6 +183,7 @@ interface LostFoundItem {
   date: string
   time: string
   description?: string
+  imageUrl?: string
   status: "pending" | "verified" | "claimed"
   verifiedBy?: string
   verifiedAt?: string
@@ -202,6 +203,7 @@ const DEFAULT_LOST_FOUND: LostFoundItem[] = [
     date: "19 Nov 2026",
     time: "09:30 WIB",
     description: "Berisi KTP a.n. Hendra Wijaya dan kartu akses kantor",
+    imageUrl: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=300&q=80",
     status: "verified",
     verifiedBy: "Yuni Susanti (SPV)",
     verifiedAt: "19 Nov 2026, 10:05 WIB",
@@ -217,6 +219,7 @@ const DEFAULT_LOST_FOUND: LostFoundItem[] = [
     date: "19 Nov 2026",
     time: "11:15 WIB",
     description: "Gantungan kunci kulit warna hitam berlogo Honda",
+    imageUrl: "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=300&q=80",
     status: "pending",
   },
   {
@@ -230,6 +233,7 @@ const DEFAULT_LOST_FOUND: LostFoundItem[] = [
     date: "18 Nov 2026",
     time: "14:20 WIB",
     description: "Tertinggal di dekat microwave pantry lantai 8",
+    imageUrl: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=300&q=80",
     status: "verified",
     verifiedBy: "Yuni Susanti (SPV)",
     verifiedAt: "18 Nov 2026, 15:00 WIB",
@@ -245,6 +249,7 @@ const DEFAULT_LOST_FOUND: LostFoundItem[] = [
     date: "17 Nov 2026",
     time: "13:00 WIB",
     description: "Telah diserahkan ke pemilik saat jam makan siang",
+    imageUrl: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=300&q=80",
     status: "claimed",
     verifiedBy: "Yuni Susanti (SPV)",
     verifiedAt: "17 Nov 2026, 13:10 WIB",
@@ -262,6 +267,7 @@ const DEFAULT_LOST_FOUND: LostFoundItem[] = [
     date: "19 Nov 2026",
     time: "13:45 WIB",
     description: "Case warna putih dengan casing silicone hitam",
+    imageUrl: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=300&q=80",
     status: "verified",
     verifiedBy: "Budi Santoso (SPV)",
     verifiedAt: "19 Nov 2026, 14:15 WIB",
@@ -277,9 +283,106 @@ const DEFAULT_LOST_FOUND: LostFoundItem[] = [
     date: "19 Nov 2026",
     time: "15:10 WIB",
     description: "Tertinggal di dekat wastafel",
+    imageUrl: "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=300&q=80",
     status: "pending",
   },
 ]
+
+interface MgmtVisitRecord {
+  date: string
+  name: string
+  role: string
+  type: "Routine" | "Meeting" | "Inspection"
+  typeCol: string
+  in: string
+  out: string
+  note: string
+}
+
+const VISIT_MONTHS: { key: string; full: string; count: number; cur?: boolean }[] = [
+  { key: "Jan", full: "January", count: 4 },
+  { key: "Feb", full: "February", count: 4 },
+  { key: "Mar", full: "March", count: 4 },
+  { key: "Apr", full: "April", count: 4 },
+  { key: "May", full: "May", count: 4 },
+  { key: "Jun", full: "June", count: 4 },
+  { key: "Jul", full: "July", count: 3 },
+  { key: "Aug", full: "August", count: 3 },
+  { key: "Sep", full: "September", count: 3 },
+  { key: "Oct", full: "October", count: 3 },
+  { key: "Nov", full: "November", count: 10, cur: true },
+]
+
+const MGMT_VISITS_BY_MONTH: Record<string, MgmtVisitRecord[]> = {
+  Nov: [
+    { date: "19/11/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:15", out: "14:00", note: "Routine floor cleanliness & manpower briefing check" },
+    { date: "15/11/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:00", out: "15:30", note: "Monthly operational KPI review with client management" },
+    { date: "10/11/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "07:30", out: "13:00", note: "General site inspection & safety compliance audit" },
+    { date: "07/11/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:30", out: "14:30", note: "Weekly chemical & equipment inventory verification" },
+    { date: "04/11/2026", name: "ANGRI SASETIO", role: "OM", type: "Inspection", typeCol: RED, in: "08:00", out: "15:00", note: "Restroom & food court hygiene quality inspection" },
+    { date: "01/11/2026", name: "SUPRAYITNO", role: "FM", type: "Routine", typeCol: GREEN, in: "09:15", out: "16:00", note: "Early month shift scheduling & attendance alignment" },
+    { date: "01/11/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "10:00", out: "13:30", note: "Coordination meeting for November periodic deep clean" },
+    { date: "01/11/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "07:45", out: "12:15", note: "Morning briefing & uniform grooming check" },
+    { date: "01/11/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "13:00", out: "17:00", note: "Lobby & VIP area service standard walkthrough" },
+    { date: "01/11/2026", name: "ANGRI SASETIO", role: "OM", type: "Routine", typeCol: GREEN, in: "08:20", out: "14:10", note: "Supervisor handover & RKB progress monitoring" },
+  ],
+  Oct: [
+    { date: "24/10/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:10", out: "14:20", note: "End-of-month RKB completion check" },
+    { date: "16/10/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "08:00", out: "13:30", note: "Q4 facility readiness & safety inspection" },
+    { date: "08/10/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:30", out: "15:00", note: "Client SLA evaluation meeting" },
+  ],
+  Sep: [
+    { date: "22/09/2026", name: "ANGRI SASETIO", role: "OM", type: "Inspection", typeCol: RED, in: "08:15", out: "14:45", note: "Periodic marble crystallization quality check" },
+    { date: "14/09/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:00", out: "14:00", note: "Manpower attendance & shift rotation check" },
+    { date: "05/09/2026", name: "SUPRAYITNO", role: "FM", type: "Routine", typeCol: GREEN, in: "09:00", out: "15:30", note: "Equipment maintenance & machine log audit" },
+  ],
+  Aug: [
+    { date: "26/08/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:00", out: "14:30", note: "Monthly operational performance review" },
+    { date: "18/08/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:20", out: "14:15", note: "Routine area cleanliness & consumable stock check" },
+    { date: "07/08/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "07:45", out: "13:15", note: "Executive site walkthrough & client courtesy call" },
+  ],
+  Jul: [
+    { date: "25/07/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:15", out: "14:00", note: "Routine floor inspection & team briefing" },
+    { date: "15/07/2026", name: "ANGRI SASETIO", role: "OM", type: "Inspection", typeCol: RED, in: "08:30", out: "15:00", note: "Basement & loading dock sanitation audit" },
+    { date: "04/07/2026", name: "SUPRAYITNO", role: "FM", type: "Routine", typeCol: GREEN, in: "09:00", out: "15:30", note: "Mid-year manpower competency assessment" },
+  ],
+  Jun: [
+    { date: "26/06/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "08:00", out: "13:30", note: "Mid-year general inspection & SLA review" },
+    { date: "19/06/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:15", out: "15:00", note: "Quarterly client management alignment" },
+    { date: "11/06/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:00", out: "14:00", note: "Routine cleanliness & chemical dilution check" },
+    { date: "03/06/2026", name: "ANGRI SASETIO", role: "OM", type: "Routine", typeCol: GREEN, in: "08:30", out: "14:30", note: "RKB periodic execution verification" },
+  ],
+  May: [
+    { date: "27/05/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:15", out: "14:15", note: "Routine area walkthrough & grooming check" },
+    { date: "19/05/2026", name: "SUPRAYITNO", role: "FM", type: "Routine", typeCol: GREEN, in: "09:00", out: "15:00", note: "Safety gear & PPE compliance check" },
+    { date: "12/05/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:30", out: "14:45", note: "Operational coordination & budget review" },
+    { date: "04/05/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "07:30", out: "13:00", note: "High-traffic zone & lobby inspection" },
+  ],
+  Apr: [
+    { date: "24/04/2026", name: "ANGRI SASETIO", role: "OM", type: "Inspection", typeCol: RED, in: "08:00", out: "14:30", note: "Restroom hygiene & odor control audit" },
+    { date: "17/04/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:20", out: "14:10", note: "Routine shift monitoring & attendance check" },
+    { date: "09/04/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:00", out: "15:00", note: "Monthly client feedback & action plan" },
+    { date: "02/04/2026", name: "SUPRAYITNO", role: "FM", type: "Routine", typeCol: GREEN, in: "08:45", out: "15:15", note: "Periodic glass & facade cleaning supervision" },
+  ],
+  Mar: [
+    { date: "25/03/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "08:00", out: "13:15", note: "Q1 closing operational inspection" },
+    { date: "18/03/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:15", out: "14:00", note: "Routine floor check & manpower coaching" },
+    { date: "10/03/2026", name: "ANGRI SASETIO", role: "OM", type: "Inspection", typeCol: RED, in: "08:30", out: "14:45", note: "Food court & pantry sanitation check" },
+    { date: "03/03/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:00", out: "14:30", note: "Monthly review with building management" },
+  ],
+  Feb: [
+    { date: "23/02/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:10", out: "14:00", note: "Routine site check & RKB tracking" },
+    { date: "16/02/2026", name: "SUPRAYITNO", role: "FM", type: "Routine", typeCol: GREEN, in: "09:00", out: "15:30", note: "Machine maintenance & supply audit" },
+    { date: "09/02/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:15", out: "15:00", note: "Service quality alignment meeting" },
+    { date: "02/02/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "07:45", out: "13:00", note: "Site standard & safety compliance check" },
+  ],
+  Jan: [
+    { date: "26/01/2026", name: "ANGRI SASETIO", role: "OM", type: "Inspection", typeCol: RED, in: "08:00", out: "14:30", note: "New year facility cleanliness audit" },
+    { date: "19/01/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:15", out: "14:15", note: "Routine morning briefing & area check" },
+    { date: "12/01/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:00", out: "15:00", note: "2026 annual operational kick-off meeting" },
+    { date: "05/01/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "08:00", out: "13:30", note: "First week 2026 executive site visit" },
+  ],
+}
 
 export default function App() {
   const [isDark, setIsDark] = useState(false)
@@ -1950,7 +2053,29 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
   const [lfLocation, setLfLocation] = useState("")
   const [lfFinder, setLfFinder] = useState("")
   const [lfDesc, setLfDesc] = useState("")
+  const [lfImage, setLfImage] = useState("")
+  const [lfImageError, setLfImageError] = useState("")
+  const [lfPhotoPreview, setLfPhotoPreview] = useState<{
+    url: string
+    title: string
+  } | null>(null)
   const [lfSuccessAlert, setLfSuccessAlert] = useState<string | null>(null)
+
+  const handleLfFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        setLfImageError("Ukuran foto maksimal 5MB")
+        return
+      }
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setLfImage(reader.result as string)
+        setLfImageError("")
+      }
+      reader.readAsDataURL(file)
+    }
+  }
 
   const handleApproveLostFound = (id: string, spvName: string) => {
     setLostFoundList((prev) =>
@@ -1989,6 +2114,10 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
   const handleCreateLostFound = (e: React.FormEvent) => {
     e.preventDefault()
     if (!lfItemName.trim()) return
+    if (!lfImage) {
+      setLfImageError("Foto temuan barang wajib diunggah!")
+      return
+    }
     const newItem: LostFoundItem = {
       id: `lf-${Date.now()}`,
       project: selProject || "SEQUIS TOWER",
@@ -2000,6 +2129,7 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
       date: "19 Nov 2026",
       time: "16:30 WIB",
       description: lfDesc.trim() || undefined,
+      imageUrl: lfImage,
       status: "pending",
     }
     setLostFoundList((prev) => [newItem, ...prev])
@@ -2007,6 +2137,8 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
     setLfLocation("")
     setLfFinder("")
     setLfDesc("")
+    setLfImage("")
+    setLfImageError("")
     setLostFoundModalOpen(false)
     setLfSuccessAlert("Laporan berhasil dibuat! Menunggu verifikasi SPV.")
     setTimeout(() => setLfSuccessAlert(null), 3500)
@@ -2015,6 +2147,12 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
     "planned" | "manpower"
   >("manpower")
   const [mgmtVisitFilter, setMgmtVisitFilter] = useState<"all" | "monthly">("monthly")
+  const [selectedVisitMonth, setSelectedVisitMonth] = useState<string>("Nov")
+  const [selectedVisitorPopup, setSelectedVisitorPopup] = useState<{
+    name: string
+    role: string
+    clickedDate: string
+  } | null>(null)
   const [detailMP, setDetailMP] = useState<MPData | null>(null)
   const [mpFilter, setMpFilter] =
     useState<"semua" | "hadir" | "terlambat" | "belum">("semua")
@@ -4903,193 +5041,220 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
           {/* ═══════════════════════════════════════════════════════════════════ */}
           {/* SECTION 4: VISIT BOARD (Management Visits Summary)                 */}
           {/* ═══════════════════════════════════════════════════════════════════ */}
-          {projectSection === "visit" && (
-            <div className="space-y-3">
-              {/* Hero Summary Card */}
-              <div
-                className="p-3.5 rounded-2xl"
-                style={{
-                  background: T.card,
-                  border: `1px solid ${T.cardBorder}`,
-                }}
-              >
-                <div className="flex items-center gap-2 mb-2">
-                  <div
-                    className="w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: `${ORANGE}15` }}
-                  >
-                    <AssignmentTurnedInRoundedIcon sx={{ fontSize: 16, color: ORANGE }} />
+          {projectSection === "visit" && (() => {
+            const activeMonthObj =
+              VISIT_MONTHS.find((m) => m.key === selectedVisitMonth) ||
+              VISIT_MONTHS[VISIT_MONTHS.length - 1]
+            const displayedVisits: MgmtVisitRecord[] =
+              mgmtVisitFilter === "all"
+                ? [...VISIT_MONTHS]
+                    .reverse()
+                    .flatMap((m) => MGMT_VISITS_BY_MONTH[m.key] || [])
+                : MGMT_VISITS_BY_MONTH[selectedVisitMonth] || []
+
+            return (
+              <div className="space-y-3">
+                {/* Hero Summary Card */}
+                <div
+                  className="p-3.5 rounded-2xl"
+                  style={{
+                    background: T.card,
+                    border: `1px solid ${T.cardBorder}`,
+                  }}
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <div
+                      className="w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0"
+                      style={{ background: `${ORANGE}15` }}
+                    >
+                      <AssignmentTurnedInRoundedIcon sx={{ fontSize: 16, color: ORANGE }} />
+                    </div>
+                    <div>
+                      <span style={{ color: T.textFaint, fontSize: 8, fontWeight: 800, textTransform: "uppercase" }}>
+                        TOTAL PROJECT VISITS
+                      </span>
+                      <h3 style={{ color: T.text, fontSize: 18, fontWeight: 900, fontFamily: FPOP, lineHeight: 1 }}>
+                        141 <span style={{ fontSize: 11, fontWeight: 700, color: T.textSub }}>Visits</span>
+                      </h3>
+                    </div>
                   </div>
+                  <p style={{ color: T.textFaint, fontSize: 7.5, marginBottom: 10 }}>
+                    From project start until today (November 2026)
+                  </p>
+
+                  {/* 2 Toggle Cards: Yearly & Monthly */}
+                  <div className="grid grid-cols-2 gap-2 mb-3">
+                    <button
+                      onClick={() => setMgmtVisitFilter("all")}
+                      className="p-2.5 rounded-xl text-left transition-all active:scale-95"
+                      style={{
+                        background: mgmtVisitFilter === "all" ? `${ORANGE}15` : T.inputBg,
+                        border: `1.5px solid ${mgmtVisitFilter === "all" ? ORANGE : T.cardBorder}`,
+                      }}
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <span style={{ color: T.textFaint, fontSize: 7.5, fontWeight: 800 }}>
+                          Yearly (2026)
+                        </span>
+                        {mgmtVisitFilter === "all" && (
+                          <div style={{ width: 5, height: 5, borderRadius: "50%", background: ORANGE }} />
+                        )}
+                      </div>
+                      <p style={{ color: mgmtVisitFilter === "all" ? ORANGE : T.text, fontSize: 13, fontWeight: 900, fontFamily: FPOP }}>
+                        46 <span style={{ fontSize: 8.5, fontWeight: 700 }}>visits</span>
+                      </p>
+                      <p style={{ color: T.textFaint, fontSize: 6.5, marginTop: 2 }}>
+                        Year-to-date total
+                      </p>
+                    </button>
+
+                    <button
+                      onClick={() => setMgmtVisitFilter("monthly")}
+                      className="p-2.5 rounded-xl text-left transition-all active:scale-95"
+                      style={{
+                        background: mgmtVisitFilter === "monthly" ? `${ORANGE}15` : T.inputBg,
+                        border: `1.5px solid ${mgmtVisitFilter === "monthly" ? ORANGE : T.cardBorder}`,
+                      }}
+                    >
+                      <div className="flex items-center justify-between mb-1">
+                        <span style={{ color: T.textFaint, fontSize: 7.5, fontWeight: 800 }}>
+                          Monthly ({activeMonthObj.key})
+                        </span>
+                        {mgmtVisitFilter === "monthly" && (
+                          <div style={{ width: 5, height: 5, borderRadius: "50%", background: ORANGE }} />
+                        )}
+                      </div>
+                      <p style={{ color: mgmtVisitFilter === "monthly" ? ORANGE : T.text, fontSize: 13, fontWeight: 900, fontFamily: FPOP }}>
+                        {activeMonthObj.count} <span style={{ fontSize: 8.5, fontWeight: 700 }}>visits</span>
+                      </p>
+                      <p style={{ color: T.textFaint, fontSize: 6.5, marginTop: 2 }}>
+                        Click a month below to view
+                      </p>
+                    </button>
+                  </div>
+
+                  {/* Monthly Distribution 2026 */}
                   <div>
-                    <span style={{ color: T.textFaint, fontSize: 8, fontWeight: 800, textTransform: "uppercase" }}>
-                      TOTAL KUNJUNGAN PROYEK
-                    </span>
-                    <h3 style={{ color: T.text, fontSize: 18, fontWeight: 900, fontFamily: FPOP, lineHeight: 1 }}>
-                      141 <span style={{ fontSize: 11, fontWeight: 700, color: T.textSub }}>Kunjungan</span>
-                    </h3>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span style={{ color: T.textSub, fontSize: 8.5, fontWeight: 800 }}>
+                        Monthly Distribution — 2026
+                      </span>
+                      <span style={{ color: T.textFaint, fontSize: 7.5 }}>
+                        46 Total
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-1.5 text-center">
+                      {VISIT_MONTHS.map((mo) => {
+                        const isSelected =
+                          mgmtVisitFilter === "monthly" && selectedVisitMonth === mo.key
+                        return (
+                          <button
+                            key={mo.key}
+                            type="button"
+                            onClick={() => {
+                              setSelectedVisitMonth(mo.key)
+                              setMgmtVisitFilter("monthly")
+                            }}
+                            className="p-1.5 rounded-lg transition-all active:scale-95 cursor-pointer"
+                            style={{
+                              background: isSelected ? `${ORANGE}15` : T.inputBg,
+                              border: `1.5px solid ${isSelected ? ORANGE : T.cardBorder}`,
+                            }}
+                          >
+                            <p
+                              style={{
+                                color: isSelected ? ORANGE : T.textFaint,
+                                fontSize: 7,
+                                fontWeight: isSelected ? 800 : 600,
+                              }}
+                            >
+                              {mo.key}
+                            </p>
+                            <p
+                              style={{
+                                color: isSelected ? ORANGE : T.text,
+                                fontSize: 10,
+                                fontWeight: 900,
+                                fontFamily: FPOP,
+                              }}
+                            >
+                              {mo.count}
+                            </p>
+                          </button>
+                        )
+                      })}
+                    </div>
                   </div>
                 </div>
-                <p style={{ color: T.textFaint, fontSize: 7.5, marginBottom: 10 }}>
-                  Dari awal proyek s/d hari ini (November 2026)
-                </p>
 
-                {/* 2 Toggle Cards: Yearly & Monthly */}
-                <div className="grid grid-cols-2 gap-2 mb-3">
-                  <button
-                    onClick={() => setMgmtVisitFilter("all")}
-                    className="p-2.5 rounded-xl text-left transition-all active:scale-95"
-                    style={{
-                      background: mgmtVisitFilter === "all" ? `${ORANGE}15` : T.inputBg,
-                      border: `1.5px solid ${mgmtVisitFilter === "all" ? ORANGE : T.cardBorder}`,
-                    }}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span style={{ color: T.textFaint, fontSize: 7.5, fontWeight: 800 }}>
-                        Yearly (2026)
-                      </span>
-                      {mgmtVisitFilter === "all" && (
-                        <div style={{ width: 5, height: 5, borderRadius: "50%", background: ORANGE }} />
-                      )}
-                    </div>
-                    <p style={{ color: mgmtVisitFilter === "all" ? ORANGE : T.text, fontSize: 13, fontWeight: 900, fontFamily: FPOP }}>
-                      46 <span style={{ fontSize: 8.5, fontWeight: 700 }}>kunjungan</span>
-                    </p>
-                    <p style={{ color: T.textFaint, fontSize: 6.5, marginTop: 2 }}>
-                      Total tahun berjalan
-                    </p>
-                  </button>
-
-                  <button
-                    onClick={() => setMgmtVisitFilter("monthly")}
-                    className="p-2.5 rounded-xl text-left transition-all active:scale-95"
-                    style={{
-                      background: mgmtVisitFilter === "monthly" ? `${ORANGE}15` : T.inputBg,
-                      border: `1.5px solid ${mgmtVisitFilter === "monthly" ? ORANGE : T.cardBorder}`,
-                    }}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span style={{ color: T.textFaint, fontSize: 7.5, fontWeight: 800 }}>
-                        Monthly (Nov)
-                      </span>
-                      {mgmtVisitFilter === "monthly" && (
-                        <div style={{ width: 5, height: 5, borderRadius: "50%", background: ORANGE }} />
-                      )}
-                    </div>
-                    <p style={{ color: mgmtVisitFilter === "monthly" ? ORANGE : T.text, fontSize: 13, fontWeight: 900, fontFamily: FPOP }}>
-                      10 <span style={{ fontSize: 8.5, fontWeight: 700 }}>kunjungan</span>
-                    </p>
-                    <p style={{ color: T.textFaint, fontSize: 6.5, marginTop: 2 }}>
-                      Klik untuk lihat tanggal
-                    </p>
-                  </button>
-                </div>
-
-                {/* Monthly Distribution 2026 */}
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span style={{ color: T.textSub, fontSize: 8.5, fontWeight: 800 }}>
-                      Distribusi Bulanan — Tahun 2026
-                    </span>
+                {/* List of Visits */}
+                <div
+                  className="p-3.5 rounded-2xl"
+                  style={{
+                    background: T.card,
+                    border: `1px solid ${T.cardBorder}`,
+                  }}
+                >
+                  <div className="flex items-center justify-between mb-2.5">
+                    <h4 style={{ color: T.text, fontSize: 11, fontWeight: 900, fontFamily: FPOP }}>
+                      {mgmtVisitFilter === "all"
+                        ? "Management Visit List — All 2026"
+                        : `Management Visit List — ${activeMonthObj.full} 2026`}
+                    </h4>
                     <span style={{ color: T.textFaint, fontSize: 7.5 }}>
-                      46 Total
+                      {displayedVisits.length} Visits
                     </span>
                   </div>
-                  <div className="grid grid-cols-4 gap-1.5 text-center">
-                    {[
-                      { m: "Jan", c: 4 },
-                      { m: "Feb", c: 4 },
-                      { m: "Mar", c: 4 },
-                      { m: "Apr", c: 4 },
-                      { m: "Mei", c: 4 },
-                      { m: "Jun", c: 4 },
-                      { m: "Jul", c: 3 },
-                      { m: "Agu", c: 3 },
-                      { m: "Sep", c: 3 },
-                      { m: "Okt", c: 3 },
-                      { m: "Nov", c: 10, cur: true },
-                    ].map((mo, mi) => (
-                      <div
-                        key={mi}
-                        className="p-1.5 rounded-lg"
+
+                  <div className="space-y-2">
+                    {displayedVisits.map((v, vi) => (
+                      <button
+                        key={`${v.date}-${v.name}-${vi}`}
+                        type="button"
+                        onClick={() =>
+                          setSelectedVisitorPopup({
+                            name: v.name,
+                            role: v.role,
+                            clickedDate: v.date,
+                          })
+                        }
+                        className="w-full text-left p-2.5 rounded-xl flex items-center justify-between transition-all active:scale-[0.98] cursor-pointer hover:opacity-90"
                         style={{
-                          background: mo.cur ? `${ORANGE}15` : T.inputBg,
-                          border: `1px solid ${mo.cur ? ORANGE + "40" : T.cardBorder}`,
+                          background: T.inputBg,
+                          border: `1px solid ${T.cardBorder}`,
                         }}
                       >
-                        <p style={{ color: T.textFaint, fontSize: 7 }}>{mo.m}</p>
-                        <p style={{ color: mo.cur ? ORANGE : T.text, fontSize: 10, fontWeight: 900, fontFamily: FPOP }}>
-                          {mo.c}
-                        </p>
-                      </div>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <p style={{ color: T.text, fontSize: 10, fontWeight: 900, fontFamily: FPOP }}>
+                              {v.name}
+                            </p>
+                            <span
+                              className="px-1.5 py-0.2 rounded text-[7px] font-black"
+                              style={{ background: `${ORANGE}15`, color: ORANGE }}
+                            >
+                              {v.role}
+                            </span>
+                            <span
+                              className="px-1.5 py-0.2 rounded text-[7px] font-black"
+                              style={{ background: `${v.typeCol}15`, color: v.typeCol }}
+                            >
+                              {v.type}
+                            </span>
+                          </div>
+                          <p style={{ color: T.textFaint, fontSize: 7.5, marginTop: 2 }}>
+                            {v.date} · Check-in: {v.in} · Check-out: {v.out}
+                          </p>
+                        </div>
+
+                        <ChevronRightRoundedIcon sx={{ fontSize: 14, color: T.textFaint }} />
+                      </button>
                     ))}
                   </div>
                 </div>
               </div>
-
-              {/* List of Visits */}
-              <div
-                className="p-3.5 rounded-2xl"
-                style={{
-                  background: T.card,
-                  border: `1px solid ${T.cardBorder}`,
-                }}
-              >
-                <div className="flex items-center justify-between mb-2.5">
-                  <h4 style={{ color: T.text, fontSize: 11, fontWeight: 900, fontFamily: FPOP }}>
-                    Daftar Kunjungan Manajemen November 2026
-                  </h4>
-                  <span style={{ color: T.textFaint, fontSize: 7.5 }}>
-                    10 Kunjungan
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  {[
-                    { date: "19/11/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:15", out: "14:00" },
-                    { date: "15/11/2026", name: "BAMBANG BASUKI RAHMAT", role: "OM", type: "Meeting", typeCol: BLUE, in: "09:00", out: "15:30" },
-                    { date: "10/11/2026", name: "YONGKI WIDYARI", role: "GM", type: "Inspection", typeCol: RED, in: "07:30", out: "13:00" },
-                    { date: "07/11/2026", name: "ALPIAN", role: "FM", type: "Routine", typeCol: GREEN, in: "08:30", out: "14:30" },
-                    { date: "04/11/2026", name: "ANGRI SASETIO", role: "OM", type: "Inspection", typeCol: RED, in: "08:00", out: "15:00" },
-                    { date: "01/11/2026", name: "SUPRAYITNO", role: "FM", type: "Routine", typeCol: GREEN, in: "09:15", out: "16:00" },
-                  ].map((v, vi) => (
-                    <div
-                      key={vi}
-                      className="p-2.5 rounded-xl flex items-center justify-between"
-                      style={{
-                        background: T.inputBg,
-                        border: `1px solid ${T.cardBorder}`,
-                      }}
-                    >
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <p style={{ color: T.text, fontSize: 10, fontWeight: 900, fontFamily: FPOP }}>
-                            {v.name}
-                          </p>
-                          <span
-                            className="px-1.5 py-0.2 rounded text-[7px] font-black"
-                            style={{ background: `${ORANGE}15`, color: ORANGE }}
-                          >
-                            {v.role}
-                          </span>
-                          <span
-                            className="px-1.5 py-0.2 rounded text-[7px] font-black"
-                            style={{ background: `${v.typeCol}15`, color: v.typeCol }}
-                          >
-                            {v.type}
-                          </span>
-                        </div>
-                        <p style={{ color: T.textFaint, fontSize: 7.5, marginTop: 2 }}>
-                          {v.date} · Check-in: {v.in} · Check-out: {v.out}
-                        </p>
-                      </div>
-
-                      <ChevronRightRoundedIcon sx={{ fontSize: 14, color: T.textFaint }} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
+            )
+          })()}
 
           {/* ═══════════════════════════════════════════════════════════════════ */}
           {/* SECTION 5: LOST & FOUND (1-Layer Approval & Reporting)             */}
@@ -5289,57 +5454,105 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
                                 )}
                               </div>
 
-                              {/* Item Name */}
-                              <h5
-                                style={{
-                                  color: T.text,
-                                  fontSize: 12,
-                                  fontWeight: 900,
-                                  fontFamily: FPOP,
-                                  marginBottom: 3,
-                                }}
-                              >
-                                {item.itemName}
-                              </h5>
+                              {/* Main Content: Info on left, Photo on right */}
+                              <div className="flex items-start gap-2.5 mb-2">
+                                <div className="flex-1 min-w-0">
+                                  {/* Item Name */}
+                                  <h5
+                                    style={{
+                                      color: T.text,
+                                      fontSize: 12,
+                                      fontWeight: 900,
+                                      fontFamily: FPOP,
+                                      marginBottom: 3,
+                                      lineHeight: 1.3,
+                                    }}
+                                  >
+                                    {item.itemName}
+                                  </h5>
 
-                              {/* Location & Time */}
-                              <div className="flex flex-col gap-0.5 mb-2">
-                                <div className="flex items-center gap-1">
-                                  <LocationOnRoundedIcon sx={{ fontSize: 11, color: ORANGE }} />
-                                  <span style={{ color: T.textSub, fontSize: 8.5, fontWeight: 700 }}>
-                                    Lokasi: {item.location}
-                                  </span>
+                                  {/* Location & Time & Finder */}
+                                  <div className="flex flex-col gap-0.5 mb-2">
+                                    <div className="flex items-center gap-1">
+                                      <LocationOnRoundedIcon sx={{ fontSize: 11, color: ORANGE }} />
+                                      <span style={{ color: T.textSub, fontSize: 8.5, fontWeight: 700 }}>
+                                        Lokasi: {item.location}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center gap-1">
+                                      <ScheduleRoundedIcon sx={{ fontSize: 11, color: T.textFaint }} />
+                                      <span style={{ color: T.textFaint, fontSize: 8 }}>
+                                        Ditemukan: {item.date}, {item.time}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center gap-1">
+                                      <Groups2RoundedIcon sx={{ fontSize: 11, color: BLUE }} />
+                                      <span style={{ color: T.textSub, fontSize: 8 }}>
+                                        Penemu:{" "}
+                                        <strong style={{ color: T.text }}>
+                                          {item.finderName}
+                                        </strong>{" "}
+                                        ({item.finderJabatan})
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  {item.description && (
+                                    <p
+                                      className="p-1.5 rounded-lg text-[8px]"
+                                      style={{
+                                        background: T.inputBg,
+                                        color: T.textSub,
+                                        border: `1px solid ${T.cardBorder}`,
+                                      }}
+                                    >
+                                      <strong>Ket:</strong> {item.description}
+                                    </p>
+                                  )}
                                 </div>
-                                <div className="flex items-center gap-1">
-                                  <ScheduleRoundedIcon sx={{ fontSize: 11, color: T.textFaint }} />
-                                  <span style={{ color: T.textFaint, fontSize: 8 }}>
-                                    Ditemukan: {item.date}, {item.time}
-                                  </span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <Groups2RoundedIcon sx={{ fontSize: 11, color: BLUE }} />
-                                  <span style={{ color: T.textSub, fontSize: 8 }}>
-                                    Penemu:{" "}
-                                    <strong style={{ color: T.text }}>
-                                      {item.finderName}
-                                    </strong>{" "}
-                                    ({item.finderJabatan})
-                                  </span>
-                                </div>
+
+                                {/* Foto Temuan di Sebelah Kanan Text */}
+                                {item.imageUrl ? (
+                                  <div
+                                    onClick={() =>
+                                      setLfPhotoPreview({
+                                        url: item.imageUrl!,
+                                        title: item.itemName,
+                                      })
+                                    }
+                                    className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 cursor-pointer relative shadow-sm border transition-all hover:scale-105 active:scale-95 group"
+                                    style={{
+                                      borderColor: T.cardBorder,
+                                      background: T.inputBg,
+                                    }}
+                                    title="Klik untuk memperbesar foto barang temuan"
+                                  >
+                                    <img
+                                      src={item.imageUrl}
+                                      alt={item.itemName}
+                                      className="w-full h-full object-cover"
+                                    />
+                                    <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                                      <CameraAltRoundedIcon sx={{ fontSize: 16, color: "white" }} />
+                                    </div>
+                                    <div className="absolute bottom-0 inset-x-0 py-0.5 text-center text-[7px] font-bold text-white bg-black/50 backdrop-blur-[1px]">
+                                      Foto Temuan
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div
+                                    className="w-20 h-20 rounded-xl flex-shrink-0 flex flex-col items-center justify-center border text-center p-1"
+                                    style={{
+                                      background: T.inputBg,
+                                      borderColor: T.cardBorder,
+                                      color: T.textFaint,
+                                    }}
+                                  >
+                                    <CameraAltRoundedIcon sx={{ fontSize: 18, mb: 0.5, opacity: 0.4 }} />
+                                    <span style={{ fontSize: 7, fontWeight: 700 }}>Tanpa Foto</span>
+                                  </div>
+                                )}
                               </div>
-
-                              {item.description && (
-                                <p
-                                  className="p-1.5 rounded-lg mb-2 text-[8px]"
-                                  style={{
-                                    background: T.inputBg,
-                                    color: T.textSub,
-                                    border: `1px solid ${T.cardBorder}`,
-                                  }}
-                                >
-                                  <strong>Ket:</strong> {item.description}
-                                </p>
-                              )}
 
                               {/* 1-Layer Approval Action Bar */}
                               <div
@@ -5428,7 +5641,7 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
                 initial={{ scale: 0.9, y: 20 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.9, y: 20 }}
-                className="w-full max-w-[340px] rounded-2xl p-4 overflow-hidden"
+                className="w-full max-w-[340px] rounded-2xl p-4 max-h-[90vh] overflow-y-auto"
                 style={{
                   background: T.card,
                   border: `1px solid ${T.cardBorder}`,
@@ -5453,7 +5666,10 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
                     </h4>
                   </div>
                   <button
-                    onClick={() => setLostFoundModalOpen(false)}
+                    onClick={() => {
+                      setLostFoundModalOpen(false)
+                      setLfImageError("")
+                    }}
                     className="w-6 h-6 rounded-full flex items-center justify-center"
                     style={{ background: T.inputBg }}
                   >
@@ -5596,6 +5812,99 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
                     />
                   </div>
 
+                  {/* Foto Temuan Barang * (Wajib Diisi) */}
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label
+                        style={{
+                          color: lfImageError ? RED : T.textFaint,
+                          fontSize: 8,
+                          fontWeight: 800,
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        Foto Temuan Barang * (Wajib)
+                      </label>
+                      {lfImage && (
+                        <span style={{ color: GREEN, fontSize: 7.5, fontWeight: 800 }}>
+                          ✓ Foto Terlampir
+                        </span>
+                      )}
+                    </div>
+
+                    {lfImage ? (
+                      <div
+                        className="relative rounded-xl overflow-hidden border"
+                        style={{ borderColor: T.cardBorder }}
+                      >
+                        <img
+                          src={lfImage}
+                          alt="Preview Foto Temuan"
+                          className="w-full h-28 object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 flex items-end justify-between p-2">
+                          <span className="text-[8px] font-bold text-white truncate max-w-[190px]">
+                            Foto barang temuan siap diunggah
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setLfImage("")
+                              setLfImageError("Foto temuan barang wajib diunggah!")
+                            }}
+                            className="px-2 py-0.5 rounded-lg text-[8px] font-black bg-red-500/90 hover:bg-red-600 text-white transition-all active:scale-95 shadow-sm"
+                          >
+                            Ganti Foto
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <label
+                          className="w-full h-24 rounded-xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all hover:opacity-90 active:scale-[0.99]"
+                          style={{
+                            borderColor: lfImageError ? RED : `${ORANGE}60`,
+                            background: lfImageError ? `${RED}08` : `${ORANGE}08`,
+                          }}
+                        >
+                          <input
+                            type="file"
+                            accept="image/*"
+                            capture="environment"
+                            onChange={handleLfFileChange}
+                            className="hidden"
+                          />
+                          <div
+                            className="w-8 h-8 rounded-full flex items-center justify-center mb-1 shadow-sm"
+                            style={{ background: lfImageError ? `${RED}20` : `${ORANGE}20` }}
+                          >
+                            <CameraAltRoundedIcon
+                              sx={{ fontSize: 18, color: lfImageError ? RED : ORANGE }}
+                            />
+                          </div>
+                          <span
+                            style={{
+                              fontSize: 9,
+                              fontWeight: 900,
+                              color: lfImageError ? RED : ORANGE,
+                            }}
+                          >
+                            Ambil Foto / Unggah Gambar
+                          </span>
+                          <span style={{ fontSize: 7.5, color: T.textFaint, marginTop: 1 }}>
+                            Wajib foto bukti fisik barang temuan (Maks 5MB)
+                          </span>
+                        </label>
+                      </div>
+                    )}
+
+                    {lfImageError && (
+                      <p style={{ color: RED, fontSize: 8, fontWeight: 700, marginTop: 4 }}>
+                        ⚠️ {lfImageError}
+                      </p>
+                    )}
+                  </div>
+
                   <div
                     className="p-1.5 rounded-lg text-[7.5px]"
                     style={{ background: `${ORANGE}10`, color: ORANGE }}
@@ -5606,7 +5915,10 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
                   <div className="flex gap-2 pt-1">
                     <button
                       type="button"
-                      onClick={() => setLostFoundModalOpen(false)}
+                      onClick={() => {
+                        setLostFoundModalOpen(false)
+                        setLfImageError("")
+                      }}
                       className="flex-1 py-2 rounded-xl text-[10px] font-bold"
                       style={{ background: T.inputBg, color: T.textSub }}
                     >
@@ -5627,6 +5939,258 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
               </motion.div>
             </motion.div>
           )}
+        </AnimatePresence>
+
+        {/* ── Modal Preview Foto Lost & Found ── */}
+        <AnimatePresence>
+          {lfPhotoPreview && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 z-50 flex items-center justify-center p-4"
+              style={{
+                background: "rgba(0,0,0,0.8)",
+                backdropFilter: "blur(4px)",
+              }}
+              onClick={() => setLfPhotoPreview(null)}
+            >
+              <motion.div
+                initial={{ scale: 0.85, y: 15 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.85, y: 15 }}
+                className="w-full max-w-[340px] rounded-2xl overflow-hidden shadow-2xl relative"
+                style={{
+                  background: T.card,
+                  border: `1px solid ${T.cardBorder}`,
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="relative">
+                  <img
+                    src={lfPhotoPreview.url}
+                    alt={lfPhotoPreview.title}
+                    className="w-full max-h-[300px] object-cover bg-black/40"
+                  />
+                  <button
+                    onClick={() => setLfPhotoPreview(null)}
+                    className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-sm active:scale-90 transition-all"
+                  >
+                    <CloseRoundedIcon sx={{ fontSize: 16 }} />
+                  </button>
+                </div>
+                <div className="p-3">
+                  <h4
+                    style={{
+                      color: T.text,
+                      fontSize: 12,
+                      fontWeight: 900,
+                      fontFamily: FPOP,
+                    }}
+                  >
+                    {lfPhotoPreview.title}
+                  </h4>
+                  <p style={{ color: T.textFaint, fontSize: 8.5, marginTop: 2 }}>
+                    Bukti Foto Barang Temuan (Lost & Found)
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* ── Modal Last Visit History ── */}
+        <AnimatePresence>
+          {selectedVisitorPopup && (() => {
+            const visitorHistory = [...VISIT_MONTHS]
+              .reverse()
+              .flatMap((m) => MGMT_VISITS_BY_MONTH[m.key] || [])
+              .filter((v) => v.name === selectedVisitorPopup.name)
+
+            return (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 z-50 flex items-center justify-center p-4"
+                style={{
+                  background: "rgba(0,0,0,0.65)",
+                  backdropFilter: "blur(3px)",
+                }}
+                onClick={() => setSelectedVisitorPopup(null)}
+              >
+                <motion.div
+                  initial={{ scale: 0.9, y: 20 }}
+                  animate={{ scale: 1, y: 0 }}
+                  exit={{ scale: 0.9, y: 20 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="w-full max-w-[340px] rounded-2xl p-4 overflow-hidden"
+                  style={{
+                    background: T.card,
+                    border: `1px solid ${T.cardBorder}`,
+                    boxShadow: "0 20px 40px rgba(0,0,0,0.35)",
+                  }}
+                >
+                  {/* Header */}
+                  <div
+                    className="flex items-center justify-between mb-3 pb-2.5"
+                    style={{ borderBottom: `1px solid ${T.divider}` }}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div
+                        className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+                        style={{ background: `${ORANGE}15` }}
+                      >
+                        <AssignmentTurnedInRoundedIcon sx={{ fontSize: 17, color: ORANGE }} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <h4
+                            className="truncate"
+                            style={{
+                              color: T.text,
+                              fontSize: 12,
+                              fontWeight: 900,
+                              fontFamily: FPOP,
+                              lineHeight: 1.2,
+                            }}
+                          >
+                            {selectedVisitorPopup.name}
+                          </h4>
+                          <span
+                            className="px-1.5 py-0.2 rounded text-[7.5px] font-black flex-shrink-0"
+                            style={{ background: `${ORANGE}15`, color: ORANGE }}
+                          >
+                            {selectedVisitorPopup.role}
+                          </span>
+                        </div>
+                        <p style={{ color: T.textFaint, fontSize: 8 }}>
+                          Last Visit History · {selProject}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => setSelectedVisitorPopup(null)}
+                      className="w-6 h-6 rounded-full flex items-center justify-center active:scale-95 transition-all flex-shrink-0"
+                      style={{ background: T.inputBg }}
+                    >
+                      <CloseRoundedIcon sx={{ fontSize: 14, color: T.textSub }} />
+                    </button>
+                  </div>
+
+                  {/* Summary Banner */}
+                  <div
+                    className="p-2.5 rounded-xl mb-3 flex items-center justify-between"
+                    style={{
+                      background: `${ORANGE}10`,
+                      border: `1px solid ${ORANGE}25`,
+                    }}
+                  >
+                    <div>
+                      <span
+                        style={{
+                          color: ORANGE,
+                          fontSize: 10,
+                          fontWeight: 900,
+                          fontFamily: FPOP,
+                        }}
+                      >
+                        {visitorHistory.length} Recorded Visits (2026)
+                      </span>
+                      <p style={{ color: T.textFaint, fontSize: 7.5, marginTop: 1 }}>
+                        Latest Visit: {visitorHistory[0]?.date || "-"}
+                      </p>
+                    </div>
+                    <span
+                      className="px-2 py-0.5 rounded-full text-[7.5px] font-black"
+                      style={{ background: `${GREEN}18`, color: GREEN }}
+                    >
+                      Active
+                    </span>
+                  </div>
+
+                  {/* List of Last Visits */}
+                  <div
+                    className="space-y-2 max-h-[280px] overflow-y-auto pr-0.5"
+                    style={{ scrollbarWidth: "none" }}
+                  >
+                    {visitorHistory.map((item, idx) => {
+                      const isClicked = item.date === selectedVisitorPopup.clickedDate && idx === visitorHistory.findIndex((x) => x.date === selectedVisitorPopup.clickedDate)
+                      return (
+                        <div
+                          key={`${item.date}-${idx}`}
+                          className="p-2.5 rounded-xl transition-all"
+                          style={{
+                            background: isClicked ? `${ORANGE}10` : T.inputBg,
+                            border: `1px solid ${isClicked ? ORANGE : T.cardBorder}`,
+                          }}
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                style={{
+                                  color: T.text,
+                                  fontSize: 9.5,
+                                  fontWeight: 900,
+                                  fontFamily: FPOP,
+                                }}
+                              >
+                                {item.date}
+                              </span>
+                              <span
+                                className="px-1.5 py-0.2 rounded text-[7px] font-black"
+                                style={{ background: `${item.typeCol}15`, color: item.typeCol }}
+                              >
+                                {item.type}
+                              </span>
+                            </div>
+                            {idx === 0 && (
+                              <span
+                                className="px-1.5 py-0.5 rounded-full text-[6.5px] font-black"
+                                style={{ background: `${GREEN}18`, color: GREEN }}
+                              >
+                                Latest
+                              </span>
+                            )}
+                          </div>
+                          <p style={{ color: T.textSub, fontSize: 7.5, fontWeight: 700 }}>
+                            Check-in: {item.in} · Check-out: {item.out}
+                          </p>
+                          <p
+                            className="mt-1.5 p-1.5 rounded-lg text-[7.5px]"
+                            style={{
+                              background: T.card,
+                              color: T.textFaint,
+                              border: `1px solid ${T.cardBorder}`,
+                            }}
+                          >
+                            {item.note}
+                          </p>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  {/* Close Button */}
+                  <div
+                    className="pt-3 mt-1"
+                    style={{ borderTop: `1px solid ${T.divider}` }}
+                  >
+                    <button
+                      onClick={() => setSelectedVisitorPopup(null)}
+                      className="w-full py-2 rounded-xl text-[10.5px] font-bold text-white transition-all active:scale-95"
+                      style={{
+                        background: `linear-gradient(135deg,${ORANGE} 0%,#EA580C 100%)`,
+                        boxShadow: `0 3px 10px ${ORANGE}40`,
+                      }}
+                    >
+                      Close
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )
+          })()}
         </AnimatePresence>
 
         {/* ── Modal Absent Manpower Details (English) ── */}
@@ -5832,24 +6396,6 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
                             Hours: {m.shiftHours}
                           </span>
                         </div>
-                      </div>
-
-                      {/* Reason */}
-                      <div className="flex items-start gap-1 px-1">
-                        <span
-                          style={{
-                            color: T.textFaint,
-                            fontSize: 8,
-                            fontWeight: 700,
-                          }}
-                        >
-                          Reason:
-                        </span>
-                        <span
-                          style={{ color: RED, fontSize: 8, fontWeight: 750 }}
-                        >
-                          {m.reason}
-                        </span>
                       </div>
                     </div>
                   ))}

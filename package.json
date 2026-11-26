@@ -69,8 +69,6 @@
     "vaul": "1.1.2"
   },
   "devDependencies": {
-    "@rollup/rollup-darwin-arm64": "4.67.4",
-    "@rollup/rollup-darwin-x64": "4.67.4",
     "@tailwindcss/vite": "4.1.12",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
