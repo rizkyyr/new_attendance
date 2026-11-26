@@ -1,0 +1,10 @@
+{
+  "description": "Streamline attendance tracking for organizations with a user-friendly interface, enabling efficient management and reporting for employees and events.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
