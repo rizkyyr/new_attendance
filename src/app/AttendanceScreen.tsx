@@ -9,11 +9,11 @@ import {
   CABANG_COLORS,
   photoFromNuc,
 } from "./appData"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded"
-import FingerprintRoundedIcon from "@mui/icons-material/FingerprintRounded"
-import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded"
-import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import ChevronRightRoundedIcon from "@/icons/ChevronRightRounded"
+import FingerprintRoundedIcon from "@/icons/FingerprintRounded"
+import AccessTimeRoundedIcon from "@/icons/AccessTimeRounded"
+import LogoutRoundedIcon from "@/icons/LogoutRounded"
 
 const SHIFT_CFG = {
   pagi: {

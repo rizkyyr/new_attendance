@@ -12,12 +12,12 @@ import {
   FPOP,
 } from "./theme"
 import { BatikBand } from "./shared"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import NotificationsRoundedIcon from "@mui/icons-material/NotificationsRounded"
-import DoneAllRoundedIcon from "@mui/icons-material/DoneAllRounded"
-import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded"
-import SearchRoundedIcon from "@mui/icons-material/SearchRounded"
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import NotificationsRoundedIcon from "@/icons/NotificationsRounded"
+import DoneAllRoundedIcon from "@/icons/DoneAllRounded"
+import ChevronRightRoundedIcon from "@/icons/ChevronRightRounded"
+import SearchRoundedIcon from "@/icons/SearchRounded"
+import CloseRoundedIcon from "@/icons/CloseRounded"
 
 type NotifCat = "approval" | "leave" | "ctalk" | "cftalk" | "newcomers" | "system"
 export type NotifNavTarget = "leave" | "approval" | "ctalk" | "cftalk"

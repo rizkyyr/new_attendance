@@ -12,11 +12,11 @@ import {
 } from "./theme"
 import { BatikBand } from "./shared"
 import { photoFromNuc } from "./appData"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded"
-import CancelRoundedIcon from "@mui/icons-material/CancelRounded"
-import SearchRoundedIcon from "@mui/icons-material/SearchRounded"
-import AssignmentRoundedIcon from "@mui/icons-material/AssignmentRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import CheckCircleRoundedIcon from "@/icons/CheckCircleRounded"
+import CancelRoundedIcon from "@/icons/CancelRounded"
+import SearchRoundedIcon from "@/icons/SearchRounded"
+import AssignmentRoundedIcon from "@/icons/AssignmentRounded"
 
 // ── CURRENT USER ──────────────────────────────────────────────────────────────
 const ME = {

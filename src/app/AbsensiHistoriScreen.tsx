@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useTheme, ORANGE, BLUE, GREEN, RED, FPOP } from "./theme"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import AccessTimeRoundedIcon from "@/icons/AccessTimeRounded"
 
 type VisitType = "rutin" | "meeting" | "sidak"
 interface VisitRecord {

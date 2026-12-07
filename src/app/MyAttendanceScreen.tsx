@@ -1,13 +1,13 @@
 import { useState, type ReactNode } from "react"
 import { useTheme, ORANGE, BLUE, GREEN, RED, PURPLE, TEAL, FPOP } from "./theme"
 import { BatikBand } from "./shared"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded"
-import BeachAccessRoundedIcon from "@mui/icons-material/BeachAccessRounded"
-import LocalHospitalRoundedIcon from "@mui/icons-material/LocalHospitalRounded"
-import CelebrationRoundedIcon from "@mui/icons-material/CelebrationRounded"
-import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded"
-import EventAvailableRoundedIcon from "@mui/icons-material/EventAvailableRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import AccessTimeRoundedIcon from "@/icons/AccessTimeRounded"
+import BeachAccessRoundedIcon from "@/icons/BeachAccessRounded"
+import LocalHospitalRoundedIcon from "@/icons/LocalHospitalRounded"
+import CelebrationRoundedIcon from "@/icons/CelebrationRounded"
+import TrendingUpRoundedIcon from "@/icons/TrendingUpRounded"
+import EventAvailableRoundedIcon from "@/icons/EventAvailableRounded"
 
 // ── Data: Teuku Riski Rinaldi, Jan 1 – Sep 29 2026 ───────────────────────────
 const YEAR = {

@@ -44,55 +44,55 @@ import PeoplePulseScreen from "./PeoplePulseScreen"
 import ProfilScreen from "./ProfilScreen"
 
 // MUI icons
-import HomeRoundedIcon from "@mui/icons-material/HomeRounded"
-import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded"
-import BarChartRoundedIcon from "@mui/icons-material/BarChartRounded"
-import AccountCircleRoundedIcon from "@mui/icons-material/AccountCircleRounded"
-import NotificationsRoundedIcon from "@mui/icons-material/NotificationsRounded"
-import SendRoundedIcon from "@mui/icons-material/SendRounded"
-import DoneAllRoundedIcon from "@mui/icons-material/DoneAllRounded"
-import HourglassEmptyRoundedIcon from "@mui/icons-material/HourglassEmptyRounded"
-import AddPhotoAlternateRoundedIcon from "@mui/icons-material/AddPhotoAlternateRounded"
-import LoginRoundedIcon from "@mui/icons-material/LoginRounded"
-import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded"
-import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded"
-import QrCodeScannerRoundedIcon from "@mui/icons-material/QrCodeScannerRounded"
-import WorkRoundedIcon from "@mui/icons-material/WorkRounded"
-import Groups2RoundedIcon from "@mui/icons-material/Groups2Rounded"
-import ForumRoundedIcon from "@mui/icons-material/ForumRounded"
-import LocationCityRoundedIcon from "@mui/icons-material/LocationCityRounded"
-import SchoolRoundedIcon from "@mui/icons-material/SchoolRounded"
-import AccessTimeRoundedIcon from "@mui/icons-material/AccessTimeRounded"
-import ElectricBoltRoundedIcon from "@mui/icons-material/ElectricBoltRounded"
-import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded"
-import EmojiEventsRoundedIcon from "@mui/icons-material/EmojiEventsRounded"
-import FingerprintRoundedIcon from "@mui/icons-material/FingerprintRounded"
-import AssignmentTurnedInRoundedIcon from "@mui/icons-material/AssignmentTurnedInRounded"
-import FactCheckRoundedIcon from "@mui/icons-material/FactCheckRounded"
-import Inventory2RoundedIcon from "@mui/icons-material/Inventory2Rounded"
-import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import WbSunnyRoundedIcon from "@mui/icons-material/WbSunnyRounded"
-import LocalFireDepartmentRoundedIcon from "@mui/icons-material/LocalFireDepartmentRounded"
-import AddRoundedIcon from "@mui/icons-material/AddRounded"
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded"
-import EditCalendarRoundedIcon from "@mui/icons-material/EditCalendarRounded"
-import SearchRoundedIcon from "@mui/icons-material/SearchRounded"
-import PeopleAltRoundedIcon from "@mui/icons-material/PeopleAltRounded"
-import PersonAddRoundedIcon from "@mui/icons-material/PersonAddRounded"
-import PersonOffRoundedIcon from "@mui/icons-material/PersonOffRounded"
-import DonutLargeRoundedIcon from "@mui/icons-material/DonutLargeRounded"
-import CameraAltRoundedIcon from "@mui/icons-material/CameraAltRounded"
-import GpsFixedRoundedIcon from "@mui/icons-material/GpsFixedRounded"
-import NavigationRoundedIcon from "@mui/icons-material/NavigationRounded"
-import ScheduleRoundedIcon from "@mui/icons-material/ScheduleRounded"
-import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded"
-import CheckRoundedIcon from "@mui/icons-material/CheckRounded"
-import GroupAddRoundedIcon from "@mui/icons-material/GroupAddRounded"
-import AppsRoundedIcon from "@mui/icons-material/AppsRounded"
-import QrCode2RoundedIcon from "@mui/icons-material/QrCode2Rounded"
-import MonitorHeartRoundedIcon from "@mui/icons-material/MonitorHeartRounded"
-import EditRoundedIcon from "@mui/icons-material/EditRounded"
+import HomeRoundedIcon from "@/icons/HomeRounded"
+import CalendarMonthRoundedIcon from "@/icons/CalendarMonthRounded"
+import BarChartRoundedIcon from "@/icons/BarChartRounded"
+import AccountCircleRoundedIcon from "@/icons/AccountCircleRounded"
+import NotificationsRoundedIcon from "@/icons/NotificationsRounded"
+import SendRoundedIcon from "@/icons/SendRounded"
+import DoneAllRoundedIcon from "@/icons/DoneAllRounded"
+import HourglassEmptyRoundedIcon from "@/icons/HourglassEmptyRounded"
+import AddPhotoAlternateRoundedIcon from "@/icons/AddPhotoAlternateRounded"
+import LoginRoundedIcon from "@/icons/LoginRounded"
+import LogoutRoundedIcon from "@/icons/LogoutRounded"
+import CheckCircleRoundedIcon from "@/icons/CheckCircleRounded"
+import QrCodeScannerRoundedIcon from "@/icons/QrCodeScannerRounded"
+import WorkRoundedIcon from "@/icons/WorkRounded"
+import Groups2RoundedIcon from "@/icons/Groups2Rounded"
+import ForumRoundedIcon from "@/icons/ForumRounded"
+import LocationCityRoundedIcon from "@/icons/LocationCityRounded"
+import SchoolRoundedIcon from "@/icons/SchoolRounded"
+import AccessTimeRoundedIcon from "@/icons/AccessTimeRounded"
+import ElectricBoltRoundedIcon from "@/icons/ElectricBoltRounded"
+import TrendingUpRoundedIcon from "@/icons/TrendingUpRounded"
+import EmojiEventsRoundedIcon from "@/icons/EmojiEventsRounded"
+import FingerprintRoundedIcon from "@/icons/FingerprintRounded"
+import AssignmentTurnedInRoundedIcon from "@/icons/AssignmentTurnedInRounded"
+import FactCheckRoundedIcon from "@/icons/FactCheckRounded"
+import Inventory2RoundedIcon from "@/icons/Inventory2Rounded"
+import ChevronRightRoundedIcon from "@/icons/ChevronRightRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import WbSunnyRoundedIcon from "@/icons/WbSunnyRounded"
+import LocalFireDepartmentRoundedIcon from "@/icons/LocalFireDepartmentRounded"
+import AddRoundedIcon from "@/icons/AddRounded"
+import CloseRoundedIcon from "@/icons/CloseRounded"
+import EditCalendarRoundedIcon from "@/icons/EditCalendarRounded"
+import SearchRoundedIcon from "@/icons/SearchRounded"
+import PeopleAltRoundedIcon from "@/icons/PeopleAltRounded"
+import PersonAddRoundedIcon from "@/icons/PersonAddRounded"
+import PersonOffRoundedIcon from "@/icons/PersonOffRounded"
+import DonutLargeRoundedIcon from "@/icons/DonutLargeRounded"
+import CameraAltRoundedIcon from "@/icons/CameraAltRounded"
+import GpsFixedRoundedIcon from "@/icons/GpsFixedRounded"
+import NavigationRoundedIcon from "@/icons/NavigationRounded"
+import ScheduleRoundedIcon from "@/icons/ScheduleRounded"
+import LocationOnRoundedIcon from "@/icons/LocationOnRounded"
+import CheckRoundedIcon from "@/icons/CheckRounded"
+import GroupAddRoundedIcon from "@/icons/GroupAddRounded"
+import AppsRoundedIcon from "@/icons/AppsRounded"
+import QrCode2RoundedIcon from "@/icons/QrCode2Rounded"
+import MonitorHeartRoundedIcon from "@/icons/MonitorHeartRounded"
+import EditRoundedIcon from "@/icons/EditRounded"
 
 // AppTheme, ThemeCtx, useTheme, colors, fmt2, FPOP, FJAK imported from ./theme
 // BatikBand, ArcGauge imported from ./shared
@@ -101,6 +101,7 @@ import EditRoundedIcon from "@mui/icons-material/EditRounded"
 // AppTheme is a type import — used via the imports above
 import {
   HC_DATA,
+  CIPUTRA_WORLD_PENGAWAS,
   _PROJ_HC,
   HC_CABANG,
   CABANG_COLORS,
@@ -123,15 +124,15 @@ import ApprovalScreen from "./ApprovalScreen"
 import NotificationScreen from "./NotificationScreen"
 import CarefastStarsScreen from "./CarefastStarsScreen"
 import AnnouncementsScreen from "./AnnouncementsScreen"
-import CampaignRoundedIcon from "@mui/icons-material/CampaignRounded"
+import CampaignRoundedIcon from "@/icons/CampaignRounded"
 import MyAttendanceScreen from "./MyAttendanceScreen"
 import ManagementInsightScreen, { getProjectPic } from "./ManagementInsightScreen" // reload
-import EventAvailableRoundedIcon from "@mui/icons-material/EventAvailableRounded"
-import AssessmentRoundedIcon from "@mui/icons-material/AssessmentRounded"
-import WcRoundedIcon from "@mui/icons-material/WcRounded"
+import EventAvailableRoundedIcon from "@/icons/EventAvailableRounded"
+import AssessmentRoundedIcon from "@/icons/AssessmentRounded"
+import WcRoundedIcon from "@/icons/WcRounded"
 import ToiletScreen from "./ToiletScreen"
-import WhatsAppIcon from "@mui/icons-material/WhatsApp"
-import ManageAccountsRoundedIcon from "@mui/icons-material/ManageAccountsRounded"
+import WhatsAppIcon from "@/icons/WhatsApp"
+import ManageAccountsRoundedIcon from "@/icons/ManageAccountsRounded"
 
 function StatRow({
   label,
@@ -188,7 +189,9 @@ interface LostFoundItem {
   verifiedBy?: string
   verifiedAt?: string
   claimedBy?: string
+  claimedHandedOverBy?: string
   claimedAt?: string
+  claimedPhotoUrl?: string
 }
 
 const DEFAULT_LOST_FOUND: LostFoundItem[] = [
@@ -254,7 +257,9 @@ const DEFAULT_LOST_FOUND: LostFoundItem[] = [
     verifiedBy: "Yuni Susanti (SPV)",
     verifiedAt: "17 Nov 2026, 13:10 WIB",
     claimedBy: "Bpk. Rahmat (Tenant Lt 5)",
+    claimedHandedOverBy: "Yuni Susanti (SPV)",
     claimedAt: "17 Nov 2026, 14:00 WIB",
+    claimedPhotoUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80",
   },
   {
     id: "lf-05",
@@ -269,7 +274,7 @@ const DEFAULT_LOST_FOUND: LostFoundItem[] = [
     description: "Case warna putih dengan casing silicone hitam",
     imageUrl: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=300&q=80",
     status: "verified",
-    verifiedBy: "Budi Santoso (SPV)",
+    verifiedBy: "FIRMANSAH (CS-Leader)",
     verifiedAt: "19 Nov 2026, 14:15 WIB",
   },
   {
@@ -2058,8 +2063,112 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
   const [lfPhotoPreview, setLfPhotoPreview] = useState<{
     url: string
     title: string
+    subtitle?: string
   } | null>(null)
   const [lfSuccessAlert, setLfSuccessAlert] = useState<string | null>(null)
+
+  // State untuk Modal Update Claim / Penyerahan Barang
+  const [lfClaimModalItem, setLfClaimModalItem] = useState<LostFoundItem | null>(null)
+  const [lfClaimRecipient, setLfClaimRecipient] = useState("")
+  const [lfClaimHandoverBy, setLfClaimHandoverBy] = useState("")
+  const [lfClaimDate, setLfClaimDate] = useState("")
+  const [lfClaimTime, setLfClaimTime] = useState("")
+  const [lfClaimPhoto, setLfClaimPhoto] = useState("")
+  const [lfClaimError, setLfClaimError] = useState("")
+
+  const handleOpenClaimModal = (item: LostFoundItem, defaultSpv: string) => {
+    setLfClaimModalItem(item)
+    setLfClaimRecipient("")
+    setLfClaimHandoverBy(defaultSpv)
+    setLfClaimDate("")
+    setLfClaimTime("")
+    setLfClaimPhoto("")
+    setLfClaimError("")
+  }
+
+  const handleSetClaimNow = () => {
+    const now = new Date()
+    const yyyy = now.getFullYear()
+    const mm = String(now.getMonth() + 1).padStart(2, "0")
+    const dd = String(now.getDate()).padStart(2, "0")
+    const hh = String(now.getHours()).padStart(2, "0")
+    const min = String(now.getMinutes()).padStart(2, "0")
+    setLfClaimDate(`${yyyy}-${mm}-${dd}`)
+    setLfClaimTime(`${hh}:${min}`)
+    setLfClaimError("")
+  }
+
+  const handleLfClaimFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        setLfClaimError("Ukuran foto bukti maksimal 5MB")
+        return
+      }
+      const reader = new FileReader()
+      reader.onloadend = () => {
+        setLfClaimPhoto(reader.result as string)
+        setLfClaimError("")
+      }
+      reader.readAsDataURL(file)
+    }
+  }
+
+  const formatClaimDateTime = (dateStr: string, timeStr: string) => {
+    if (!dateStr && !timeStr) return ""
+    const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+    let formattedDate = dateStr
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+      const [y, m, d] = dateStr.split("-")
+      const mIdx = parseInt(m, 10) - 1
+      formattedDate = `${d} ${months[mIdx] || m} ${y}`
+    }
+    return timeStr ? `${formattedDate}, ${timeStr} WIB` : formattedDate
+  }
+
+  const handleSubmitClaimLostFound = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!lfClaimModalItem) return
+    if (!lfClaimRecipient.trim()) {
+      setLfClaimError("Nama penerima / diserahkan kepada siapa wajib diisi!")
+      return
+    }
+    if (!lfClaimDate || !lfClaimTime) {
+      setLfClaimError("Tanggal dan jam penyerahan wajib diisi (atau klik Sekarang)!")
+      return
+    }
+    if (!lfClaimPhoto) {
+      setLfClaimError("Wajib mengunggah 1 foto bukti penyerahan!")
+      return
+    }
+
+    const formattedClaimedAt = formatClaimDateTime(lfClaimDate, lfClaimTime)
+
+    setLostFoundList((prev) =>
+      prev.map((item) =>
+        item.id === lfClaimModalItem.id
+          ? {
+              ...item,
+              status: "claimed",
+              claimedBy: lfClaimRecipient.trim(),
+              claimedHandedOverBy: lfClaimHandoverBy.trim() || undefined,
+              claimedAt: formattedClaimedAt,
+              claimedPhotoUrl: lfClaimPhoto,
+            }
+          : item,
+      ),
+    )
+
+    setLfClaimModalItem(null)
+    setLfClaimRecipient("")
+    setLfClaimHandoverBy("")
+    setLfClaimDate("")
+    setLfClaimTime("")
+    setLfClaimPhoto("")
+    setLfClaimError("")
+    setLfSuccessAlert("Update claim berhasil! Barang sudah ditandai diambil.")
+    setTimeout(() => setLfSuccessAlert(null), 3500)
+  }
 
   const handleLfFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -2091,23 +2200,6 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
       ),
     )
     setLfSuccessAlert("Item berhasil diverifikasi & diapprove!")
-    setTimeout(() => setLfSuccessAlert(null), 3000)
-  }
-
-  const handleClaimLostFound = (id: string) => {
-    setLostFoundList((prev) =>
-      prev.map((item) =>
-        item.id === id
-          ? {
-              ...item,
-              status: "claimed",
-              claimedBy: "Pemilik Barang",
-              claimedAt: "19 Nov 2026",
-            }
-          : item,
-      ),
-    )
-    setLfSuccessAlert("Item ditandai sudah diambil oleh pemilik.")
     setTimeout(() => setLfSuccessAlert(null), 3000)
   }
 
@@ -3268,6 +3360,8 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
   if (level === "project" && selProject) {
     const ps = getProjectStats(selProject)
     const projectPic = getProjectPic(selProject)
+    const isCiputraWorld =
+      selProject.toUpperCase() === "CIPUTRA WORLD JAKARTA ESTATE"
     const projectAllMp = HC_DATA.filter(
       (m) => m.project === selProject && m.status !== "resign",
     )
@@ -3276,21 +3370,21 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
       projectAllMp.find(
         (m) => m.jabatan === "SPV" || m.jabatan === "Chief SPV",
       ) || {
-        nama: "Budi Santoso",
+        nama: isCiputraWorld ? "FIRMANSAH" : "Budi Santoso",
         jabatan: "SPV" as const,
-        checkInTime: "06:05",
+        checkInTime: isCiputraWorld ? "06:02" : "06:05",
         absenStatus: "hadir" as const,
-        nuc: "JKT-0005",
+        nuc: isCiputraWorld ? "1015204" : "JKT-0005",
       }
 
     const tlInProject =
       ps.list.find((m) => m.jabatan === "Team Leader") ||
       projectAllMp.find((m) => m.jabatan === "Team Leader") || {
-        nama: "Rudi Putra",
+        nama: isCiputraWorld ? "FIRMANSAH" : "Rudi Putra",
         jabatan: "Team Leader" as const,
-        checkInTime: "06:14",
+        checkInTime: isCiputraWorld ? "06:02" : "06:14",
         absenStatus: "hadir" as const,
-        nuc: "JKT-0011",
+        nuc: isCiputraWorld ? "1015204" : "JKT-0011",
       }
 
     const schedStart =
@@ -4140,193 +4234,311 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
 
               {/* Leader List Items */}
               <div className="flex flex-col gap-1">
-                {/* 1. Team Leader Item */}
-                <div
-                  className="px-1.5 py-1 rounded-md flex items-center justify-between gap-1"
-                  style={{
-                    background: T.inputBg,
-                    border: `1px solid ${T.cardBorder}`,
-                  }}
-                >
-                  <div className="flex items-center gap-1.5 min-w-0">
+                {isCiputraWorld ? (
+                  CIPUTRA_WORLD_PENGAWAS.map((pengawas) => {
+                    const matchedMp = projectAllMp.find(
+                      (m) =>
+                        m.nuc === pengawas.nuc || m.nama === pengawas.nama,
+                    )
+                    return (
+                      <div
+                        key={pengawas.nuc}
+                        onClick={() => matchedMp && setDetailMP(matchedMp)}
+                        className="px-1.5 py-1 rounded-md flex items-center justify-between gap-1 cursor-pointer active:opacity-75 transition-all"
+                        style={{
+                          background: T.inputBg,
+                          border: `1px solid ${T.cardBorder}`,
+                        }}
+                      >
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <div
+                            className="w-4 h-4 rounded flex items-center justify-center flex-shrink-0"
+                            style={{
+                              background: `${PURPLE}15`,
+                              color: PURPLE,
+                              fontWeight: 900,
+                              fontSize: 6.5,
+                              fontFamily: FPOP,
+                            }}
+                          >
+                            TL
+                          </div>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1 leading-tight">
+                              <p
+                                className="truncate"
+                                style={{
+                                  color: T.text,
+                                  fontSize: 9.5,
+                                  fontWeight: 800,
+                                  fontFamily: FPOP,
+                                }}
+                              >
+                                {pengawas.nama}
+                              </p>
+                              <span style={{ color: T.textFaint, fontSize: 7 }}>
+                                · {pengawas.roleLabel}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1 leading-none mt-0.5">
+                              <span
+                                style={{
+                                  color: T.textSub,
+                                  fontSize: 7.5,
+                                  display: "flex",
+                                  alignItems: "center",
+                                  gap: 2,
+                                }}
+                              >
+                                <ScheduleRoundedIcon
+                                  sx={{ fontSize: 8, color: PURPLE }}
+                                />
+                                {pengawas.nuc} · {pengawas.shiftCode} (
+                                <strong style={{ color: T.text, fontWeight: 700 }}>
+                                  {pengawas.schedule}
+                                </strong>
+                                )
+                              </span>
+                              <span
+                                className="px-1 py-0.2 rounded"
+                                style={{
+                                  background: pengawas.isLate
+                                    ? `${ORANGE}15`
+                                    : `${GREEN}15`,
+                                  color: pengawas.isLate ? ORANGE : GREEN,
+                                  fontSize: 6.5,
+                                  fontWeight: 800,
+                                }}
+                              >
+                                {pengawas.statusLabel}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex flex-col items-end flex-shrink-0 leading-tight">
+                          <div
+                            className="flex items-center gap-0.5 px-1.5 py-0.5 rounded"
+                            style={{
+                              background: `${GREEN}15`,
+                              color: GREEN,
+                            }}
+                          >
+                            <AccessTimeRoundedIcon sx={{ fontSize: 8 }} />
+                            <span
+                              style={{
+                                fontSize: 8.5,
+                                fontWeight: 900,
+                                fontFamily: FPOP,
+                              }}
+                            >
+                              {pengawas.checkInTime}
+                            </span>
+                          </div>
+                          <span
+                            style={{
+                              color: T.textFaint,
+                              fontSize: 6.5,
+                              fontWeight: 700,
+                            }}
+                          >
+                            Check-in
+                          </span>
+                        </div>
+                      </div>
+                    )
+                  })
+                ) : (
+                  <>
+                    {/* 1. Team Leader Item */}
                     <div
-                      className="w-4 h-4 rounded flex items-center justify-center flex-shrink-0"
+                      className="px-1.5 py-1 rounded-md flex items-center justify-between gap-1"
                       style={{
-                        background: `${PURPLE}15`,
-                        color: PURPLE,
-                        fontWeight: 900,
-                        fontSize: 6.5,
-                        fontFamily: FPOP,
+                        background: T.inputBg,
+                        border: `1px solid ${T.cardBorder}`,
                       }}
                     >
-                      TL
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1 leading-tight">
-                        <p
-                          className="truncate"
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <div
+                          className="w-4 h-4 rounded flex items-center justify-center flex-shrink-0"
                           style={{
-                            color: T.text,
-                            fontSize: 9.5,
-                            fontWeight: 800,
+                            background: `${PURPLE}15`,
+                            color: PURPLE,
+                            fontWeight: 900,
+                            fontSize: 6.5,
                             fontFamily: FPOP,
                           }}
                         >
-                          {tlInProject.nama}
-                        </p>
-                        <span style={{ color: T.textFaint, fontSize: 7 }}>
-                          · Team Leader
-                        </span>
+                          TL
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1 leading-tight">
+                            <p
+                              className="truncate"
+                              style={{
+                                color: T.text,
+                                fontSize: 9.5,
+                                fontWeight: 800,
+                                fontFamily: FPOP,
+                              }}
+                            >
+                              {tlInProject.nama}
+                            </p>
+                            <span style={{ color: T.textFaint, fontSize: 7 }}>
+                              · Team Leader
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1 leading-none mt-0.5">
+                            <span
+                              style={{
+                                color: T.textSub,
+                                fontSize: 7.5,
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 2,
+                              }}
+                            >
+                              <ScheduleRoundedIcon sx={{ fontSize: 8, color: PURPLE }} />
+                              Schedule:{" "}
+                              <strong style={{ color: T.text, fontWeight: 700 }}>
+                                {schedStart}
+                              </strong>
+                            </span>
+                            <span
+                              className="px-1 py-0.2 rounded"
+                              style={{
+                                background: tlStatus.badgeBg,
+                                color: tlStatus.badgeCol,
+                                fontSize: 6.5,
+                                fontWeight: 800,
+                              }}
+                            >
+                              {tlStatus.badgeText}
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-1 leading-none mt-0.5">
-                        <span
+
+                      <div className="flex flex-col items-end flex-shrink-0 leading-tight">
+                        <div
+                          className="flex items-center gap-0.5 px-1.5 py-0.5 rounded"
                           style={{
-                            color: T.textSub,
-                            fontSize: 7.5,
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 2,
+                            background: tlInProject.checkInTime ? `${GREEN}15` : `${RED}15`,
+                            color: tlInProject.checkInTime ? GREEN : RED,
                           }}
                         >
-                          <ScheduleRoundedIcon sx={{ fontSize: 8, color: PURPLE }} />
-                          Schedule:{" "}
-                          <strong style={{ color: T.text, fontWeight: 700 }}>
-                            {schedStart}
-                          </strong>
-                        </span>
+                          <AccessTimeRoundedIcon sx={{ fontSize: 8 }} />
+                          <span style={{ fontSize: 8.5, fontWeight: 900, fontFamily: FPOP }}>
+                            {tlInProject.checkInTime || "--:--"}
+                          </span>
+                        </div>
                         <span
-                          className="px-1 py-0.2 rounded"
                           style={{
-                            background: tlStatus.badgeBg,
-                            color: tlStatus.badgeCol,
+                            color: T.textFaint,
                             fontSize: 6.5,
-                            fontWeight: 800,
+                            fontWeight: 700,
                           }}
                         >
-                          {tlStatus.badgeText}
+                          Check-in
                         </span>
                       </div>
                     </div>
-                  </div>
 
-                  <div className="flex flex-col items-end flex-shrink-0 leading-tight">
+                    {/* 2. Supervisor Item */}
                     <div
-                      className="flex items-center gap-0.5 px-1.5 py-0.5 rounded"
+                      className="px-1.5 py-1 rounded-md flex items-center justify-between gap-1"
                       style={{
-                        background: tlInProject.checkInTime ? `${GREEN}15` : `${RED}15`,
-                        color: tlInProject.checkInTime ? GREEN : RED,
+                        background: T.inputBg,
+                        border: `1px solid ${T.cardBorder}`,
                       }}
                     >
-                      <AccessTimeRoundedIcon sx={{ fontSize: 8 }} />
-                      <span style={{ fontSize: 8.5, fontWeight: 900, fontFamily: FPOP }}>
-                        {tlInProject.checkInTime || "--:--"}
-                      </span>
-                    </div>
-                    <span
-                      style={{
-                        color: T.textFaint,
-                        fontSize: 6.5,
-                        fontWeight: 700,
-                      }}
-                    >
-                      Check-in
-                    </span>
-                  </div>
-                </div>
-
-                {/* 2. Supervisor Item */}
-                <div
-                  className="px-1.5 py-1 rounded-md flex items-center justify-between gap-1"
-                  style={{
-                    background: T.inputBg,
-                    border: `1px solid ${T.cardBorder}`,
-                  }}
-                >
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <div
-                      className="w-4 h-4 rounded flex items-center justify-center flex-shrink-0"
-                      style={{
-                        background: `${TEAL}15`,
-                        color: TEAL,
-                        fontWeight: 900,
-                        fontSize: 6.5,
-                        fontFamily: FPOP,
-                      }}
-                    >
-                      SPV
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1 leading-tight">
-                        <p
-                          className="truncate"
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <div
+                          className="w-4 h-4 rounded flex items-center justify-center flex-shrink-0"
                           style={{
-                            color: T.text,
-                            fontSize: 9.5,
-                            fontWeight: 800,
+                            background: `${TEAL}15`,
+                            color: TEAL,
+                            fontWeight: 900,
+                            fontSize: 6.5,
                             fontFamily: FPOP,
                           }}
                         >
-                          {spvInProject.nama}
-                        </p>
-                        <span style={{ color: T.textFaint, fontSize: 7 }}>
-                          · Supervisor
-                        </span>
+                          SPV
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1 leading-tight">
+                            <p
+                              className="truncate"
+                              style={{
+                                color: T.text,
+                                fontSize: 9.5,
+                                fontWeight: 800,
+                                fontFamily: FPOP,
+                              }}
+                            >
+                              {spvInProject.nama}
+                            </p>
+                            <span style={{ color: T.textFaint, fontSize: 7 }}>
+                              · Supervisor
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1 leading-none mt-0.5">
+                            <span
+                              style={{
+                                color: T.textSub,
+                                fontSize: 7.5,
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 2,
+                              }}
+                            >
+                              <ScheduleRoundedIcon sx={{ fontSize: 8, color: TEAL }} />
+                              Schedule:{" "}
+                              <strong style={{ color: T.text, fontWeight: 700 }}>
+                                {schedStart}
+                              </strong>
+                            </span>
+                            <span
+                              className="px-1 py-0.2 rounded"
+                              style={{
+                                background: spvStatus.badgeBg,
+                                color: spvStatus.badgeCol,
+                                fontSize: 6.5,
+                                fontWeight: 800,
+                              }}
+                            >
+                              {spvStatus.badgeText}
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-1 leading-none mt-0.5">
-                        <span
-                          style={{
-                            color: T.textSub,
-                            fontSize: 7.5,
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 2,
-                          }}
-                        >
-                          <ScheduleRoundedIcon sx={{ fontSize: 8, color: TEAL }} />
-                          Schedule:{" "}
-                          <strong style={{ color: T.text, fontWeight: 700 }}>
-                            {schedStart}
-                          </strong>
-                        </span>
-                        <span
-                          className="px-1 py-0.2 rounded"
-                          style={{
-                            background: spvStatus.badgeBg,
-                            color: spvStatus.badgeCol,
-                            fontSize: 6.5,
-                            fontWeight: 800,
-                          }}
-                        >
-                          {spvStatus.badgeText}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
 
-                  <div className="flex flex-col items-end flex-shrink-0 leading-tight">
-                    <div
-                      className="flex items-center gap-0.5 px-1.5 py-0.5 rounded"
-                      style={{
-                        background: spvInProject.checkInTime ? `${GREEN}15` : `${RED}15`,
-                        color: spvInProject.checkInTime ? GREEN : RED,
-                      }}
-                    >
-                      <AccessTimeRoundedIcon sx={{ fontSize: 8 }} />
-                      <span style={{ fontSize: 8.5, fontWeight: 900, fontFamily: FPOP }}>
-                        {spvInProject.checkInTime || "--:--"}
-                      </span>
+                      <div className="flex flex-col items-end flex-shrink-0 leading-tight">
+                        <div
+                          className="flex items-center gap-0.5 px-1.5 py-0.5 rounded"
+                          style={{
+                            background: spvInProject.checkInTime ? `${GREEN}15` : `${RED}15`,
+                            color: spvInProject.checkInTime ? GREEN : RED,
+                          }}
+                        >
+                          <AccessTimeRoundedIcon sx={{ fontSize: 8 }} />
+                          <span style={{ fontSize: 8.5, fontWeight: 900, fontFamily: FPOP }}>
+                            {spvInProject.checkInTime || "--:--"}
+                          </span>
+                        </div>
+                        <span
+                          style={{
+                            color: T.textFaint,
+                            fontSize: 6.5,
+                            fontWeight: 700,
+                          }}
+                        >
+                          Check-in
+                        </span>
+                      </div>
                     </div>
-                    <span
-                      style={{
-                        color: T.textFaint,
-                        fontSize: 6.5,
-                        fontWeight: 700,
-                      }}
-                    >
-                      Check-in
-                    </span>
-                  </div>
-                </div>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -5045,12 +5257,17 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
             const activeMonthObj =
               VISIT_MONTHS.find((m) => m.key === selectedVisitMonth) ||
               VISIT_MONTHS[VISIT_MONTHS.length - 1]
-            const displayedVisits: MgmtVisitRecord[] =
+            const rawVisits: MgmtVisitRecord[] =
               mgmtVisitFilter === "all"
                 ? [...VISIT_MONTHS]
                     .reverse()
                     .flatMap((m) => MGMT_VISITS_BY_MONTH[m.key] || [])
                 : MGMT_VISITS_BY_MONTH[selectedVisitMonth] || []
+            const displayedVisits: MgmtVisitRecord[] = rawVisits.map((v) =>
+              isCiputraWorld && v.role === "FM" && v.name === "ALPIAN"
+                ? { ...v, name: projectPic.fm.name }
+                : v,
+            )
 
             return (
               <div className="space-y-3">
@@ -5593,7 +5810,12 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
                                       </span>
                                     </div>
                                     <button
-                                      onClick={() => handleClaimLostFound(item.id)}
+                                      onClick={() =>
+                                        handleOpenClaimModal(
+                                          item,
+                                          `${spvInProject.nama} (SPV)`,
+                                        )
+                                      }
                                       className="px-2 py-1 rounded-lg text-[8px] font-bold active:scale-95 transition-all flex-shrink-0"
                                       style={{
                                         background: T.inputBg,
@@ -5605,13 +5827,66 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
                                     </button>
                                   </div>
                                 ) : (
-                                  <div className="w-full flex items-center justify-between">
-                                    <span style={{ color: T.textFaint, fontSize: 8 }}>
-                                      Diserahkan ke: <strong>{item.claimedBy || "Pemilik"}</strong>
-                                    </span>
-                                    <span style={{ color: T.textFaint, fontSize: 7.5 }}>
-                                      {item.claimedAt || "19 Nov 2026"}
-                                    </span>
+                                  <div className="w-full flex items-center justify-between gap-2">
+                                    <div className="min-w-0 flex-1 space-y-0.5">
+                                      <span
+                                        className="block truncate"
+                                        style={{ color: T.textSub, fontSize: 8 }}
+                                      >
+                                        Diserahkan ke:{" "}
+                                        <strong style={{ color: T.text }}>
+                                          {item.claimedBy || "Pemilik"}
+                                        </strong>
+                                      </span>
+                                      {item.claimedHandedOverBy && (
+                                        <span
+                                          className="block truncate"
+                                          style={{ color: T.textFaint, fontSize: 7.5 }}
+                                        >
+                                          Oleh: {item.claimedHandedOverBy}
+                                        </span>
+                                      )}
+                                      <span
+                                        className="block"
+                                        style={{ color: T.textFaint, fontSize: 7.5 }}
+                                      >
+                                        🕒 {item.claimedAt || "19 Nov 2026"}
+                                      </span>
+                                    </div>
+                                    {item.claimedPhotoUrl && (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setLfPhotoPreview({
+                                            url: item.claimedPhotoUrl!,
+                                            title: item.itemName,
+                                            subtitle: `Bukti Penyerahan ke ${item.claimedBy || "Pemilik"} (${item.claimedAt || "-"})`,
+                                          })
+                                        }
+                                        className="flex items-center gap-1.5 px-1.5 py-1 rounded-lg border flex-shrink-0 active:scale-95 transition-all"
+                                        style={{
+                                          background: `${PURPLE}10`,
+                                          borderColor: `${PURPLE}30`,
+                                        }}
+                                        title="Klik untuk melihat foto bukti penyerahan"
+                                      >
+                                        <img
+                                          src={item.claimedPhotoUrl}
+                                          alt="Bukti Serah Terima"
+                                          className="w-7 h-7 rounded-md object-cover border"
+                                          style={{ borderColor: `${PURPLE}40` }}
+                                        />
+                                        <span
+                                          style={{
+                                            color: PURPLE,
+                                            fontSize: 7.5,
+                                            fontWeight: 800,
+                                          }}
+                                        >
+                                          Bukti Foto
+                                        </span>
+                                      </button>
+                                    )}
                                   </div>
                                 )}
                               </div>
@@ -5941,6 +6216,328 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
           )}
         </AnimatePresence>
 
+        {/* ── Modal Update Claim / Penyerahan Lost & Found ── */}
+        <AnimatePresence>
+          {lfClaimModalItem && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 z-50 flex items-center justify-center p-4"
+              style={{ background: "rgba(0,0,0,0.6)", backdropFilter: "blur(2px)" }}
+            >
+              <motion.div
+                initial={{ scale: 0.9, y: 20 }}
+                animate={{ scale: 1, y: 0 }}
+                exit={{ scale: 0.9, y: 20 }}
+                className="w-full max-w-[340px] rounded-2xl p-4 max-h-[90vh] overflow-y-auto"
+                style={{
+                  background: T.card,
+                  border: `1px solid ${T.cardBorder}`,
+                  boxShadow: "0 20px 40px rgba(0,0,0,0.3)",
+                }}
+              >
+                <div
+                  className="flex items-center justify-between mb-3 pb-2"
+                  style={{ borderBottom: `1px solid ${T.divider}` }}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <CheckCircleRoundedIcon sx={{ fontSize: 16, color: PURPLE }} />
+                    <h4
+                      style={{
+                        color: T.text,
+                        fontSize: 12,
+                        fontWeight: 900,
+                        fontFamily: FPOP,
+                      }}
+                    >
+                      Update Claim Barang
+                    </h4>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setLfClaimModalItem(null)
+                      setLfClaimError("")
+                    }}
+                    className="w-6 h-6 rounded-full flex items-center justify-center"
+                    style={{ background: T.inputBg }}
+                  >
+                    <CloseRoundedIcon sx={{ fontSize: 14, color: T.textSub }} />
+                  </button>
+                </div>
+
+                {/* Info Barang yang Di-claim */}
+                <div
+                  className="flex items-center gap-2.5 p-2 rounded-xl mb-3"
+                  style={{
+                    background: T.inputBg,
+                    border: `1px solid ${T.cardBorder}`,
+                  }}
+                >
+                  {lfClaimModalItem.imageUrl && (
+                    <img
+                      src={lfClaimModalItem.imageUrl}
+                      alt={lfClaimModalItem.itemName}
+                      className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className="truncate"
+                      style={{ color: T.text, fontSize: 10.5, fontWeight: 900 }}
+                    >
+                      {lfClaimModalItem.itemName}
+                    </p>
+                    <p
+                      className="truncate"
+                      style={{ color: T.textFaint, fontSize: 8 }}
+                    >
+                      📍 {lfClaimModalItem.location}
+                    </p>
+                  </div>
+                </div>
+
+                <form onSubmit={handleSubmitClaimLostFound} className="space-y-2.5">
+                  <div>
+                    <label
+                      style={{
+                        color: T.textFaint,
+                        fontSize: 8,
+                        fontWeight: 800,
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      Diserahkan Kepada / Nama Penerima *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={lfClaimRecipient}
+                      onChange={(e) => {
+                        setLfClaimRecipient(e.target.value)
+                        if (lfClaimError) setLfClaimError("")
+                      }}
+                      placeholder="Contoh: Bpk. Rahmat (Tenant Lt 5) / Pemilik"
+                      className="w-full mt-1 px-2.5 py-1.5 rounded-lg text-[10px] outline-none"
+                      style={{
+                        background: T.inputBg,
+                        border: `1px solid ${T.cardBorder}`,
+                        color: T.text,
+                      }}
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      style={{
+                        color: T.textFaint,
+                        fontSize: 8,
+                        fontWeight: 800,
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      Diserahkan Oleh (Petugas)
+                    </label>
+                    <input
+                      type="text"
+                      value={lfClaimHandoverBy}
+                      onChange={(e) => setLfClaimHandoverBy(e.target.value)}
+                      placeholder="Nama SPV / Petugas yang menyerahkan..."
+                      className="w-full mt-1 px-2.5 py-1.5 rounded-lg text-[10px] outline-none"
+                      style={{
+                        background: T.inputBg,
+                        border: `1px solid ${T.cardBorder}`,
+                        color: T.text,
+                      }}
+                    />
+                  </div>
+
+                  {/* Tanggal & Jam + Tombol Sekarang */}
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label
+                        style={{
+                          color: T.textFaint,
+                          fontSize: 8,
+                          fontWeight: 800,
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        Tanggal & Jam Penyerahan *
+                      </label>
+                      <button
+                        type="button"
+                        onClick={handleSetClaimNow}
+                        className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[8px] font-black active:scale-95 transition-all"
+                        style={{
+                          background: `${BLUE}15`,
+                          border: `1px solid ${BLUE}40`,
+                          color: BLUE,
+                        }}
+                      >
+                        <AccessTimeRoundedIcon sx={{ fontSize: 10 }} />
+                        <span>Klik Sekarang</span>
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <input
+                        type="date"
+                        required
+                        value={lfClaimDate}
+                        onChange={(e) => {
+                          setLfClaimDate(e.target.value)
+                          if (lfClaimError) setLfClaimError("")
+                        }}
+                        className="w-full px-2 py-1.5 rounded-lg text-[10px] outline-none"
+                        style={{
+                          background: T.inputBg,
+                          border: `1px solid ${T.cardBorder}`,
+                          color: T.text,
+                        }}
+                      />
+                      <input
+                        type="time"
+                        required
+                        value={lfClaimTime}
+                        onChange={(e) => {
+                          setLfClaimTime(e.target.value)
+                          if (lfClaimError) setLfClaimError("")
+                        }}
+                        className="w-full px-2 py-1.5 rounded-lg text-[10px] outline-none"
+                        style={{
+                          background: T.inputBg,
+                          border: `1px solid ${T.cardBorder}`,
+                          color: T.text,
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Wajib 1 Foto Bukti Penyerahan */}
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <label
+                        style={{
+                          color: !lfClaimPhoto && lfClaimError ? RED : T.textFaint,
+                          fontSize: 8,
+                          fontWeight: 800,
+                          textTransform: "uppercase",
+                        }}
+                      >
+                        Foto Bukti Penyerahan (1 Foto Wajib) *
+                      </label>
+                      {lfClaimPhoto && (
+                        <span style={{ color: GREEN, fontSize: 7.5, fontWeight: 800 }}>
+                          ✓ 1 Foto Terlampir
+                        </span>
+                      )}
+                    </div>
+
+                    {lfClaimPhoto ? (
+                      <div
+                        className="relative rounded-xl overflow-hidden border"
+                        style={{ borderColor: T.cardBorder }}
+                      >
+                        <img
+                          src={lfClaimPhoto}
+                          alt="Preview Bukti Penyerahan"
+                          className="w-full h-28 object-cover"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30 flex items-end justify-between p-2">
+                          <span className="text-[8px] font-bold text-white truncate max-w-[190px]">
+                            Foto serah terima siap disimpan
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setLfClaimPhoto("")
+                              setLfClaimError("Wajib mengunggah 1 foto bukti penyerahan!")
+                            }}
+                            className="px-2 py-0.5 rounded-lg text-[8px] font-black bg-red-500/90 hover:bg-red-600 text-white transition-all active:scale-95 shadow-sm"
+                          >
+                            Ganti Foto
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <label
+                        className="w-full h-24 rounded-xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all hover:opacity-90 active:scale-[0.99]"
+                        style={{
+                          borderColor: lfClaimError && !lfClaimPhoto ? RED : `${PURPLE}60`,
+                          background: lfClaimError && !lfClaimPhoto ? `${RED}08` : `${PURPLE}08`,
+                        }}
+                      >
+                        <input
+                          type="file"
+                          accept="image/*"
+                          capture="environment"
+                          onChange={handleLfClaimFileChange}
+                          className="hidden"
+                        />
+                        <div
+                          className="w-8 h-8 rounded-full flex items-center justify-center mb-1 shadow-sm"
+                          style={{
+                            background: lfClaimError && !lfClaimPhoto ? `${RED}20` : `${PURPLE}20`,
+                          }}
+                        >
+                          <CameraAltRoundedIcon
+                            sx={{
+                              fontSize: 18,
+                              color: lfClaimError && !lfClaimPhoto ? RED : PURPLE,
+                            }}
+                          />
+                        </div>
+                        <span
+                          style={{
+                            fontSize: 9,
+                            fontWeight: 900,
+                            color: lfClaimError && !lfClaimPhoto ? RED : PURPLE,
+                          }}
+                        >
+                          Ambil Foto / Unggah Bukti Serah Terima
+                        </span>
+                        <span style={{ fontSize: 7.5, color: T.textFaint, marginTop: 1 }}>
+                          Wajib 1 foto penyerahan barang (Maks 5MB)
+                        </span>
+                      </label>
+                    )}
+                  </div>
+
+                  {lfClaimError && (
+                    <p style={{ color: RED, fontSize: 8, fontWeight: 700 }}>
+                      ⚠️ {lfClaimError}
+                    </p>
+                  )}
+
+                  <div className="flex gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLfClaimModalItem(null)
+                        setLfClaimError("")
+                      }}
+                      className="flex-1 py-2 rounded-xl text-[10px] font-bold"
+                      style={{ background: T.inputBg, color: T.textSub }}
+                    >
+                      Batal
+                    </button>
+                    <button
+                      type="submit"
+                      className="flex-1 py-2 rounded-xl text-[10px] font-bold text-white active:scale-95 transition-all"
+                      style={{
+                        background: `linear-gradient(135deg,${PURPLE} 0%,#7C3AED 100%)`,
+                        boxShadow: `0 3px 8px ${PURPLE}40`,
+                      }}
+                    >
+                      Simpan Claim 🤝
+                    </button>
+                  </div>
+                </form>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* ── Modal Preview Foto Lost & Found ── */}
         <AnimatePresence>
           {lfPhotoPreview && (
@@ -5991,7 +6588,7 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
                     {lfPhotoPreview.title}
                   </h4>
                   <p style={{ color: T.textFaint, fontSize: 8.5, marginTop: 2 }}>
-                    Bukti Foto Barang Temuan (Lost & Found)
+                    {lfPhotoPreview.subtitle || "Bukti Foto Barang Temuan (Lost & Found)"}
                   </p>
                 </div>
               </motion.div>
@@ -6005,6 +6602,11 @@ function AbsensiDrillScreen({ onClose }: { onClose: () => void }) {
             const visitorHistory = [...VISIT_MONTHS]
               .reverse()
               .flatMap((m) => MGMT_VISITS_BY_MONTH[m.key] || [])
+              .map((v) =>
+                isCiputraWorld && v.role === "FM" && v.name === "ALPIAN"
+                  ? { ...v, name: projectPic.fm.name }
+                  : v,
+              )
               .filter((v) => v.name === selectedVisitorPopup.name)
 
             return (

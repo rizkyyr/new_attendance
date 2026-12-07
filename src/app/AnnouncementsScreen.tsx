@@ -11,16 +11,16 @@ import {
   FJAK,
 } from "./theme"
 import { BatikBand } from "./shared"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded"
-import CampaignRoundedIcon from "@mui/icons-material/CampaignRounded"
-import WorkRoundedIcon from "@mui/icons-material/WorkRounded"
-import GavelRoundedIcon from "@mui/icons-material/GavelRounded"
-import EmojiEventsRoundedIcon from "@mui/icons-material/EmojiEventsRounded"
-import WarningAmberRoundedIcon from "@mui/icons-material/WarningAmberRounded"
-import AccountBalanceWalletRoundedIcon from "@mui/icons-material/AccountBalanceWalletRounded"
-import InfoRoundedIcon from "@mui/icons-material/InfoRounded"
-import CalendarTodayRoundedIcon from "@mui/icons-material/CalendarTodayRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import ChevronRightRoundedIcon from "@/icons/ChevronRightRounded"
+import CampaignRoundedIcon from "@/icons/CampaignRounded"
+import WorkRoundedIcon from "@/icons/WorkRounded"
+import GavelRoundedIcon from "@/icons/GavelRounded"
+import EmojiEventsRoundedIcon from "@/icons/EmojiEventsRounded"
+import WarningAmberRoundedIcon from "@/icons/WarningAmberRounded"
+import AccountBalanceWalletRoundedIcon from "@/icons/AccountBalanceWalletRounded"
+import InfoRoundedIcon from "@/icons/InfoRounded"
+import CalendarTodayRoundedIcon from "@/icons/CalendarTodayRounded"
 
 interface Announcement {
   id: string

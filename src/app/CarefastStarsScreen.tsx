@@ -11,11 +11,11 @@ import {
   FJAK,
 } from "./theme"
 import { BatikBand } from "./shared"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded"
-import SearchRoundedIcon from "@mui/icons-material/SearchRounded"
-import QrCode2RoundedIcon from "@mui/icons-material/QrCode2Rounded"
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import ChevronRightRoundedIcon from "@/icons/ChevronRightRounded"
+import SearchRoundedIcon from "@/icons/SearchRounded"
+import QrCode2RoundedIcon from "@/icons/QrCode2Rounded"
+import CloseRoundedIcon from "@/icons/CloseRounded"
 
 const STAR_COLOR = "#F59E0B"
 

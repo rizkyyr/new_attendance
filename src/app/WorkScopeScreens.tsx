@@ -26,13 +26,13 @@ import {
   JabTag,
   photoFromNuc,
 } from "./appData"
-import AssignmentTurnedInRoundedIcon from "@mui/icons-material/AssignmentTurnedInRounded"
-import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import SearchRoundedIcon from "@mui/icons-material/SearchRounded"
-import WorkRoundedIcon from "@mui/icons-material/WorkRounded"
-import Groups2RoundedIcon from "@mui/icons-material/Groups2Rounded"
-import CalendarMonthRoundedIcon from "@mui/icons-material/CalendarMonthRounded"
+import AssignmentTurnedInRoundedIcon from "@/icons/AssignmentTurnedInRounded"
+import ChevronRightRoundedIcon from "@/icons/ChevronRightRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import SearchRoundedIcon from "@/icons/SearchRounded"
+import WorkRoundedIcon from "@/icons/WorkRounded"
+import Groups2RoundedIcon from "@/icons/Groups2Rounded"
+import CalendarMonthRoundedIcon from "@/icons/CalendarMonthRounded"
 
 // ── HELPERS ────────────────────────────────────────────────────────────────────
 

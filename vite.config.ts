@@ -18,14 +18,11 @@ export default defineConfig({
     tailwindcss(),
   ],
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-    // MUI is imported through many icon entry points. Keep its styling runtime
-    // on one module identity so Vite HMR cannot initialize Emotion twice.
-    dedupe: ["react", "react-dom", "@emotion/react", "@emotion/styled"],
-  },
-  optimizeDeps: {
-    include: ["@emotion/react", "@emotion/styled"],
+    alias: [
+      { find: /^@mui\/icons-material\/(.*)/, replacement: path.resolve(__dirname, "./src/icons/$1") },
+      { find: "@mui/icons-material", replacement: path.resolve(__dirname, "./src/icons") },
+      { find: "@", replacement: path.resolve(__dirname, "./src") },
+    ],
+    dedupe: ["react", "react-dom"],
   },
 })

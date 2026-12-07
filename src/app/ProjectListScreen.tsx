@@ -21,10 +21,10 @@ import {
   CABANG_COLORS,
 } from "./appData"
 import { AttendancePhotoScreen } from "./AttendanceScreen"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import SearchRoundedIcon from "@mui/icons-material/SearchRounded"
-import FilterListRoundedIcon from "@mui/icons-material/FilterListRounded"
-import CheckRoundedIcon from "@mui/icons-material/CheckRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import SearchRoundedIcon from "@/icons/SearchRounded"
+import FilterListRoundedIcon from "@/icons/FilterListRounded"
+import CheckRoundedIcon from "@/icons/CheckRounded"
 
 const PROPERTY_TYPES: PropertyType[] = [
   "BANK / FINANCIAL SECTOR",

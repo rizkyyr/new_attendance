@@ -13,11 +13,11 @@ import {
   FJAK,
 } from "./theme"
 import { BatikBand } from "./shared"
-import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded"
-import SendRoundedIcon from "@mui/icons-material/SendRounded"
-import PersonOffRoundedIcon from "@mui/icons-material/PersonOffRounded"
-import PersonAddRoundedIcon from "@mui/icons-material/PersonAddRounded"
-import PeopleAltRoundedIcon from "@mui/icons-material/PeopleAltRounded"
+import ChevronLeftRoundedIcon from "@/icons/ChevronLeftRounded"
+import SendRoundedIcon from "@/icons/SendRounded"
+import PersonOffRoundedIcon from "@/icons/PersonOffRounded"
+import PersonAddRoundedIcon from "@/icons/PersonAddRounded"
+import PeopleAltRoundedIcon from "@/icons/PeopleAltRounded"
 
 // ── TYPES ─────────────────────────────────────────────────────────────────────
 export type MPStatus = "aktif" | "resign" | "newcomer"
@@ -434,7 +434,60 @@ function _genHC(cabang: string, total: number): MPData[] {
   return result
 }
 
-export const HC_DATA: MPData[] = [
+export const CIPUTRA_WORLD_PENGAWAS = [
+  {
+    nama: "ABDULLAH SYAFI",
+    nuc: "1026221",
+    roleLabel: "CS-LEADER",
+    shiftCode: "HM",
+    schedule: "22:00",
+    checkInTime: "21:54",
+    statusLabel: "On Time",
+    isLate: false,
+  },
+  {
+    nama: "BASURI",
+    nuc: "1006490",
+    roleLabel: "CS-LEADER",
+    shiftCode: "MD1",
+    schedule: "09:00",
+    checkInTime: "08:55",
+    statusLabel: "On Time",
+    isLate: false,
+  },
+  {
+    nama: "FIRMANSAH",
+    nuc: "1015204",
+    roleLabel: "CS-LEADER",
+    shiftCode: "HP 1",
+    schedule: "06:00",
+    checkInTime: "06:02",
+    statusLabel: "2m Late",
+    isLate: true,
+  },
+  {
+    nama: "BUDI HARTANTO",
+    nuc: "1006092",
+    roleLabel: "CS-LEADER",
+    shiftCode: "HS",
+    schedule: "14:00",
+    checkInTime: "13:52",
+    statusLabel: "On Time",
+    isLate: false,
+  },
+  {
+    nama: "DEDE RUKMANA",
+    nuc: "1001712",
+    roleLabel: "CS-LEADER",
+    shiftCode: "MD1",
+    schedule: "09:00",
+    checkInTime: "08:58",
+    statusLabel: "On Time",
+    isLate: false,
+  },
+] as const
+
+const _RAW_HC_DATA: MPData[] = [
   ..._genHC("Jakarta", 480),
   ..._genHC("Jawa Barat", 360),
   ..._genHC("Jawa Tengah", 280),
@@ -443,6 +496,31 @@ export const HC_DATA: MPData[] = [
   ..._genHC("Bali", 120),
   ..._genHC("RRA", 55),
 ]
+
+let _cwLeaderIdx = 0
+const _CW_LEADER_ORDER = [
+  CIPUTRA_WORLD_PENGAWAS[2], // FIRMANSAH (1015204 - HP 1)
+  CIPUTRA_WORLD_PENGAWAS[1], // BASURI (1006490 - MD1)
+  CIPUTRA_WORLD_PENGAWAS[4], // DEDE RUKMANA (1001712 - MD1)
+  CIPUTRA_WORLD_PENGAWAS[3], // BUDI HARTANTO (1006092 - HS)
+  CIPUTRA_WORLD_PENGAWAS[0], // ABDULLAH SYAFI (1026221 - HM)
+]
+
+export const HC_DATA: MPData[] = _RAW_HC_DATA.map((m) => {
+  if (
+    m.project === "CIPUTRA WORLD JAKARTA ESTATE" &&
+    m.jabatan === "Team Leader" &&
+    _cwLeaderIdx < _CW_LEADER_ORDER.length
+  ) {
+    const p = _CW_LEADER_ORDER[_cwLeaderIdx++]
+    return {
+      ...m,
+      nama: p.nama,
+      nuc: p.nuc,
+    }
+  }
+  return m
+})
 
 export function calcTelatMenit(
   checkInTime: string,
