@@ -61,6 +61,11 @@ import BranchRKBPeriodicDetailScreen, {
   NATIONAL_RKB_TOTAL,
   type BranchRkbSummaryItem,
 } from "./BranchRKBPeriodicScreen"
+import BodBranchAttendanceScreen, {
+  computeBodAttendanceReport,
+  BOD_MONTH_START_ISO,
+  BOD_TODAY_ISO,
+} from "./BodBranchAttendanceScreen"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface Mgr {
@@ -12832,14 +12837,20 @@ export function PeopleInsightDashboard({
   onViewAll,
   onReporting,
   onBranchRkb,
+  onBodReport,
   T,
 }: {
   onClose: () => void
   onViewAll: (mode: PeopleRankingMode) => void
   onReporting: (branch?: string) => void
   onBranchRkb?: (branchName: string) => void
+  onBodReport?: () => void
   T: any
 }) {
+  const bodPreview = useMemo(
+    () => computeBodAttendanceReport(BOD_MONTH_START_ISO, BOD_TODAY_ISO),
+    [],
+  )
   const best = useMemo(
     () =>
       [...ACTIVE_PEOPLE]
@@ -13148,6 +13159,100 @@ export function PeopleInsightDashboard({
         className="flex-1 overflow-y-auto pb-8"
         style={{ scrollbarWidth: "none" }}
       >
+        {/* BOD Branch & PIC Attendance Report - Top Executive Entry */}
+        <div className="px-4 pt-3.5">
+          <button
+            onClick={() => onBodReport?.()}
+            className="w-full text-left rounded-2xl p-3 active:scale-[0.99] transition-all"
+            style={{
+              background: `linear-gradient(135deg, ${RED}14 0%, ${ORANGE}10 55%, ${T.card} 100%)`,
+              border: `1.5px solid ${RED}35`,
+            }}
+          >
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span
+                  className="px-1.5 py-0.5 rounded text-[7.5px] font-black uppercase tracking-wide flex-shrink-0"
+                  style={{ background: RED, color: "white" }}
+                >
+                  BOD REPORT
+                </span>
+                <p
+                  className="truncate"
+                  style={{
+                    color: T.text,
+                    fontSize: 13,
+                    fontWeight: 900,
+                    fontFamily: FPOP,
+                  }}
+                >
+                  Branch & PIC Attendance
+                </p>
+              </div>
+              <span
+                className="flex items-center gap-0.5 px-2 py-1 rounded-full flex-shrink-0"
+                style={{ background: `${ORANGE}18`, color: ORANGE, fontSize: 8.5, fontWeight: 900 }}
+              >
+                Open 1-Page
+                <ChevronRightRoundedIcon sx={{ fontSize: 12 }} />
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div
+                className="px-2.5 py-2 rounded-xl"
+                style={{ background: `${T.card}CC`, border: `1px solid ${RED}25` }}
+              >
+                <p style={{ color: RED, fontSize: 7.5, fontWeight: 900, letterSpacing: 0.3 }}>
+                  WORST BRANCH #1
+                </p>
+                <p
+                  className="truncate"
+                  style={{ color: T.text, fontSize: 11, fontWeight: 900, fontFamily: FPOP }}
+                >
+                  {bodPreview.worstBranch.cabang}
+                </p>
+                <p style={{ color: RED, fontSize: 13, fontWeight: 900, fontFamily: FPOP }}>
+                  {bodPreview.worstBranch.attendancePct}%{" "}
+                  <span style={{ color: T.textFaint, fontSize: 8, fontWeight: 700 }}>
+                    ({bodPreview.worstBranch.absent.toLocaleString()} abs)
+                  </span>
+                </p>
+              </div>
+
+              <div
+                className="px-2.5 py-2 rounded-xl flex items-center gap-2"
+                style={{ background: `${T.card}CC`, border: `1px solid ${ORANGE}25` }}
+              >
+                <img
+                  src={photoFromName(bodPreview.worstPic.name)}
+                  alt={bodPreview.worstPic.name}
+                  className="w-8 h-8 rounded-full object-cover flex-shrink-0"
+                  style={{ border: `1.5px solid ${RED}` }}
+                />
+                <div className="min-w-0 flex-1">
+                  <p style={{ color: ORANGE, fontSize: 7.5, fontWeight: 900, letterSpacing: 0.3 }}>
+                    WORST PIC #1
+                  </p>
+                  <p
+                    className="truncate"
+                    style={{ color: T.text, fontSize: 9.5, fontWeight: 900, fontFamily: FPOP }}
+                  >
+                    {bodPreview.worstPic.name}
+                  </p>
+                  <p style={{ color: RED, fontSize: 11.5, fontWeight: 900, fontFamily: FPOP }}>
+                    {bodPreview.worstPic.attendancePct}%
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p style={{ color: T.textFaint, fontSize: 8.5, marginTop: 6 }}>
+              Worst → Best ranking · Today, This Month, Single Date & Custom Range
+            </p>
+          </button>
+        </div>
+
         {/* Visit Reporting - Top Section */}
         <div className="px-4 pt-4">
           <div className="flex items-center justify-between mb-2.5">
@@ -14181,6 +14286,7 @@ export default function ManagementInsightScreen({
       | "peopleRanking"
       | "visitReporting"
       | "branchRkbDetail"
+      | "bodReport"
     >("dashboard")
   const [selRkbBranch, setSelRkbBranch] = useState("JAKARTA")
   const [selBranch, setSelBranch] = useState<string | null>(null)
@@ -14383,6 +14489,8 @@ export default function ManagementInsightScreen({
         T={T}
       />
     )
+  if (view === "bodReport")
+    return <BodBranchAttendanceScreen onBack={goBack} T={T} />
   if (view === "section" && selSection)
     return (
       <SectionDetail
@@ -14424,6 +14532,7 @@ export default function ManagementInsightScreen({
           setSelRkbBranch(branchName)
           setView("branchRkbDetail")
         }}
+        onBodReport={() => setView("bodReport")}
         T={T}
       />
     )

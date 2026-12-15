@@ -11,7 +11,8 @@ Desain aplikasi mobile (*interactive UI/UX prototype*) untuk sistem **Absensi & 
 * **Riwayat & Kalender Kehadiran (`MyAttendanceScreen`, `AbsensiHistoriScreen`, `KalenderScreen`)**: Rekapitulasi kehadiran pribadi harian, bulanan, hingga tahunan beserta kalender absensi interaktif.
 * **Drill-Down Absensi Nasional & Cabang (`AbsensiDrillScreen`)**: Monitoring persentase kehadiran per cabang dan per proyek secara nasional.
 
-### 2. Management Insight & Visit Reporting (`ManagementInsightScreen`)
+### 2. Management Insight, BOD Report & Visit Reporting (`ManagementInsightScreen`, `BodBranchAttendanceScreen`)
+* **BOD Branch & PIC Attendance Report (`BodBranchAttendanceScreen`)**: Laporan eksekutif 1 halaman khusus Client & BOD dengan urutan ranking **Terburuk di Atas ➔ Terbaik di Bawah**, filter tanggal interaktif (**Today**, **This Month**, **1 Date**, dan **Date Range / Start–End Date**), kartu spotlight **Worst Branch #1** & **Worst PIC Manager #1**, diagram **National Attendance Donut** & **Recharts Branch Comparison Bar Chart**, daftar **PIC Manager di dalam setiap cabang** lengkap dengan foto profil, NUC, Supervisor/Atasan, tren kehadiran 7 hari, detail site/proyek, serta tombol follow-up WhatsApp.
 * **Visit RKB Summary (*Planning vs Realization*)**: Pemantauan target kunjungan harian dan bulanan (*Routine*, *Meeting*, *Inspection/Sidak*) dengan indikator progres real-time.
 * **On-Site Manager Attendance Detail**: Daftar manager yang sudah *Checked In* dan *Not Checked In* lengkap dengan **lokasi absen terakhir** (*Last Recorded Attendance*), **jam check-in/check-out**, serta tombol pengingat langsung via WhatsApp.
 * **Project Visit Board & Diskusi Internal**: Direktori proyek per cabang/zona, laporan aktivitas kunjungan manajemen beserta foto dokumentasi, dan kolom diskusi/balasan bergaya grup chat internal.
@@ -58,7 +59,8 @@ src/
 ├── main.tsx                        # Entry point aplikasi
 └── app/
     ├── App.tsx                     # Root aplikasi, navigasi utama, dashboard & quick menu
-    ├── ManagementInsightScreen.tsx # Visit RKB Summary, Regional Ranking & Management Insight
+    ├── ManagementInsightScreen.tsx   # Visit RKB Summary, Regional Ranking & Management Insight
+    ├── BodBranchAttendanceScreen.tsx # 1-Page BOD Executive Report: Worst-to-Best Branch & PIC Attendance
     ├── PeoplePulseScreen.tsx       # Human Capital & detail manpower
     ├── LaporanScreen.tsx           # Laporan operasional, CFtalk/CTalk, Lost & Found, Cuti
     ├── AttendanceScreen.tsx        # Manajemen shift & absensi tim
