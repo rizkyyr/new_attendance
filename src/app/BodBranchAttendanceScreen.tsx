@@ -29,6 +29,7 @@ import SearchRoundedIcon from "@/icons/SearchRounded"
 import CloseRoundedIcon from "@/icons/CloseRounded"
 import WhatsAppIcon from "@/icons/WhatsApp"
 import TrendingDownRoundedIcon from "@/icons/TrendingDownRounded"
+import WorkRoundedIcon from "@/icons/WorkRounded"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 export type BodDateMode = "today" | "month" | "single" | "range"
@@ -73,6 +74,22 @@ export interface BodBranchReport {
   pics: BodPicReport[] // sorted worst-first
   worstPic: BodPicReport
   bestPic: BodPicReport
+}
+
+export interface BodProjectReport {
+  id: string
+  code?: string
+  name: string
+  cabang: string
+  activeMp: number
+  present: number
+  late: number
+  absent: number
+  scheduledShifts: number
+  attendancePct: number
+  absentPct: number
+  primaryManager: BodPicReport
+  managers: BodPicReport[]
 }
 
 // ── Dummy Dataset from Rekap Kunjungan Operation (01–15 Dec 2026) ─────────────
@@ -1048,6 +1065,101 @@ export function computeBodAttendanceReport(startIso: string, endIso: string) {
     (a, b) => a.attendancePct - b.attendancePct,
   )
 
+  // Compute per-project attendance linked to PIC Managers (worst first)
+  const projGroupMap = new Map<
+    string,
+    {
+      id: string
+      code?: string
+      name: string
+      cabang: string
+      activeMp: number
+      managers: BodPicReport[]
+    }
+  >()
+
+  for (const pic of picReports) {
+    for (const sp of pic.sampleProjects) {
+      const key = `${pic.cabang}::${sp.name}`
+      const existing = projGroupMap.get(key)
+      if (existing) {
+        if (!existing.code && sp.code) existing.code = sp.code
+        existing.activeMp = Math.max(existing.activeMp, sp.mp)
+        if (!existing.managers.some((m) => m.nuc === pic.nuc)) {
+          existing.managers.push(pic)
+        }
+      } else {
+        projGroupMap.set(key, {
+          id: key,
+          code: sp.code,
+          name: sp.name,
+          cabang: pic.cabang,
+          activeMp: sp.mp,
+          managers: [pic],
+        })
+      }
+    }
+  }
+
+  const allProjectsWorstFirst: BodProjectReport[] = Array.from(
+    projGroupMap.values(),
+  )
+    .map((proj) => {
+      const sortedMgrs = [...proj.managers].sort(
+        (a, b) => a.attendancePct - b.attendancePct,
+      )
+      const primaryManager = sortedMgrs[0]
+      const avgBaseRate =
+        sortedMgrs.reduce((s, m) => s + m.baseRate, 0) / sortedMgrs.length
+
+      let pPresent = 0
+      let pLate = 0
+      let pAbsent = 0
+      for (const day of days) {
+        const dow = parseIsoDay(day).getDay()
+        const weekendDip = dow === 0 || dow === 6 ? -0.028 : 0
+        const projBias = (seededUnit(`projbias|${proj.id}`) - 0.5) * 0.11
+        const dayJitter = (seededUnit(`proj|${proj.id}|${day}`) - 0.5) * 0.08
+        const attRate = Math.max(
+          0.52,
+          Math.min(0.99, avgBaseRate + projBias + weekendDip + dayJitter),
+        )
+        const presShare = Math.max(0.68, Math.min(0.94, attRate - 0.045))
+        const pres = Math.round(proj.activeMp * presShare)
+        const attTot = Math.round(proj.activeMp * attRate)
+        const late = Math.max(0, attTot - pres)
+        const abs = Math.max(0, proj.activeMp - pres - late)
+        pPresent += pres
+        pLate += late
+        pAbsent += abs
+      }
+
+      const scheduledShifts = pPresent + pLate + pAbsent
+      const attendancePct = scheduledShifts
+        ? Number((((pPresent + pLate) / scheduledShifts) * 100).toFixed(1))
+        : 0
+      const absentPct = scheduledShifts
+        ? Number(((pAbsent / scheduledShifts) * 100).toFixed(1))
+        : 0
+
+      return {
+        id: proj.id,
+        code: proj.code,
+        name: proj.name,
+        cabang: proj.cabang,
+        activeMp: proj.activeMp,
+        present: pPresent,
+        late: pLate,
+        absent: pAbsent,
+        scheduledShifts,
+        attendancePct,
+        absentPct,
+        primaryManager,
+        managers: sortedMgrs,
+      }
+    })
+    .sort((a, b) => a.attendancePct - b.attendancePct)
+
   const nationalPresent = branches.reduce((s, b) => s + b.present, 0)
   const nationalLate = branches.reduce((s, b) => s + b.late, 0)
   const nationalAbsent = branches.reduce((s, b) => s + b.absent, 0)
@@ -1061,10 +1173,13 @@ export function computeBodAttendanceReport(startIso: string, endIso: string) {
     dayCount,
     branches,
     allPicsWorstFirst,
+    allProjectsWorstFirst,
     worstBranch: branches[0],
     bestBranch: branches[branches.length - 1],
     worstPic: allPicsWorstFirst[0],
     bestPic: allPicsWorstFirst[allPicsWorstFirst.length - 1],
+    worstProject: allProjectsWorstFirst[0],
+    bestProject: allProjectsWorstFirst[allProjectsWorstFirst.length - 1],
     nationalPresent,
     nationalLate,
     nationalAbsent,
@@ -1423,6 +1538,10 @@ export default function BodBranchAttendanceScreen({
   const [searchQuery, setSearchQuery] = useState("")
   const [showAllPicsRank, setShowAllPicsRank] = useState(false)
   const [selectedPic, setSelectedPic] = useState<BodPicReport | null>(null)
+  const [showAllProjectReporting, setShowAllProjectReporting] = useState(false)
+  const [projBranchFilter, setProjBranchFilter] = useState<string>("ALL")
+  const [projSearch, setProjSearch] = useState("")
+  const [projSortOrder, setProjSortOrder] = useState<"WORST" | "BEST">("WORST")
 
   const { effectiveStart, effectiveEnd } = useMemo(() => {
     if (dateMode === "today") {
@@ -1508,6 +1627,363 @@ export default function BodBranchAttendanceScreen({
   const picRankSlice = showAllPicsRank
     ? report.allPicsWorstFirst
     : report.allPicsWorstFirst.slice(0, 5)
+
+  const filteredAllProjects = useMemo(() => {
+    const q = projSearch.trim().toLowerCase()
+    const base = report.allProjectsWorstFirst.filter((p) => {
+      if (projBranchFilter !== "ALL" && p.cabang !== projBranchFilter) {
+        return false
+      }
+      if (!q) return true
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.cabang.toLowerCase().includes(q) ||
+        (p.code ?? "").toLowerCase().includes(q) ||
+        p.managers.some(
+          (m) =>
+            m.name.toLowerCase().includes(q) ||
+            m.nuc.toLowerCase().includes(q),
+        )
+      )
+    })
+    return projSortOrder === "WORST" ? base : [...base].reverse()
+  }, [report.allProjectsWorstFirst, projBranchFilter, projSearch, projSortOrder])
+
+  if (showAllProjectReporting) {
+    const worstInFiltered =
+      filteredAllProjects.length > 0
+        ? [...filteredAllProjects].sort(
+            (a, b) => a.attendancePct - b.attendancePct,
+          )[0]
+        : null
+
+    return (
+      <div
+        style={{
+          background: T.bg,
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        {/* Header */}
+        <div
+          className="flex-shrink-0"
+          style={{ background: T.card, borderBottom: `1px solid ${T.cardBorder}` }}
+        >
+          <BatikBand height={10} opacity={0.85} />
+          <div className="px-4 pt-2.5 pb-2.5 flex items-center gap-2.5">
+            <button
+              onClick={() => setShowAllProjectReporting(false)}
+              className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+              style={{ background: T.inputBg }}
+            >
+              <ChevronLeftRoundedIcon sx={{ fontSize: 20, color: T.textSub }} />
+            </button>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-1.5">
+                <p
+                  className="truncate"
+                  style={{
+                    color: T.text,
+                    fontSize: 15,
+                    fontWeight: 900,
+                    fontFamily: FPOP,
+                  }}
+                >
+                  All Project Reporting
+                </p>
+                <span
+                  className="px-1.5 py-0.5 rounded text-[7.5px] font-black uppercase"
+                  style={{
+                    background: projSortOrder === "WORST" ? `${RED}18` : `${GREEN}18`,
+                    color: projSortOrder === "WORST" ? RED : GREEN,
+                  }}
+                >
+                  {projSortOrder === "WORST" ? "Worst → Best" : "Best → Worst"}
+                </span>
+              </div>
+              <p style={{ color: T.textFaint, fontSize: 9.5 }}>
+                {dateLabel} · {filteredAllProjects.length} Projects · Manager shown per site
+              </p>
+            </div>
+            <button
+              onClick={() =>
+                setProjSortOrder((o) => (o === "WORST" ? "BEST" : "WORST"))
+              }
+              className="px-2.5 py-1 rounded-full text-[8.5px] font-black flex-shrink-0"
+              style={{ background: `${ORANGE}15`, color: ORANGE }}
+            >
+              {projSortOrder === "WORST" ? "Sort: Worst ↑" : "Sort: Best ↓"}
+            </button>
+          </div>
+
+          {/* Search & Branch Filter Pills */}
+          <div className="px-4 pb-2.5 space-y-2">
+            <div
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl"
+              style={{ background: T.inputBg, border: `1px solid ${T.cardBorder}` }}
+            >
+              <SearchRoundedIcon sx={{ fontSize: 15, color: T.textFaint }} />
+              <input
+                type="text"
+                value={projSearch}
+                onChange={(e) => setProjSearch(e.target.value)}
+                placeholder="Search project, code, or manager name..."
+                className="flex-1 bg-transparent outline-none"
+                style={{ color: T.text, fontSize: 11 }}
+              />
+              {projSearch && (
+                <button onClick={() => setProjSearch("")}>
+                  <CloseRoundedIcon sx={{ fontSize: 14, color: T.textFaint }} />
+                </button>
+              )}
+            </div>
+
+            <div
+              className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
+              style={{ scrollbarWidth: "none" }}
+            >
+              {["ALL", ...report.branches.map((b) => b.cabang)].map((br) => {
+                const active = projBranchFilter === br
+                return (
+                  <button
+                    key={br}
+                    onClick={() => setProjBranchFilter(br)}
+                    className="px-2.5 py-1 rounded-full text-[9px] font-extrabold whitespace-nowrap flex-shrink-0 transition-all"
+                    style={{
+                      background: active ? ORANGE : T.inputBg,
+                      color: active ? "white" : T.textSub,
+                    }}
+                  >
+                    {br === "ALL" ? "All Branches" : br}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Scrollable Project List */}
+        <div
+          className="flex-1 overflow-y-auto px-4 pt-3 pb-8 space-y-2.5"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {worstInFiltered && (
+            <button
+              onClick={() => setSelectedPic(worstInFiltered.primaryManager)}
+              className="w-full text-left p-3 rounded-2xl active:scale-[0.99] transition-all"
+              style={{
+                background: `linear-gradient(135deg, ${RED}15 0%, ${ORANGE}08 100%)`,
+                border: `1.5px solid ${RED}40`,
+              }}
+            >
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span
+                  className="px-1.5 py-0.5 rounded text-[7.5px] font-black uppercase"
+                  style={{ background: RED, color: "white" }}
+                >
+                  #1 Lowest Project in Filter
+                </span>
+                <span
+                  style={{
+                    color: RED,
+                    fontSize: 16,
+                    fontWeight: 900,
+                    fontFamily: FPOP,
+                  }}
+                >
+                  {worstInFiltered.attendancePct}%
+                </span>
+              </div>
+              <p
+                className="truncate"
+                style={{
+                  color: T.text,
+                  fontSize: 12.5,
+                  fontWeight: 900,
+                  fontFamily: FPOP,
+                }}
+              >
+                {worstInFiltered.name}
+              </p>
+              <div className="flex items-center gap-1.5 mt-1">
+                <img
+                  src={photoFromName(worstInFiltered.primaryManager.name)}
+                  alt={worstInFiltered.primaryManager.name}
+                  className="w-4 h-4 rounded-full object-cover flex-shrink-0"
+                />
+                <p className="truncate" style={{ color: T.textSub, fontSize: 9.5, fontWeight: 800 }}>
+                  Manager: {worstInFiltered.primaryManager.name} ({worstInFiltered.primaryManager.role}) ·{" "}
+                  {worstInFiltered.cabang}
+                </p>
+              </div>
+            </button>
+          )}
+
+          <div
+            className="rounded-2xl overflow-hidden"
+            style={{ background: T.card, border: `1px solid ${T.cardBorder}` }}
+          >
+            {filteredAllProjects.length === 0 ? (
+              <div className="py-10 text-center">
+                <p style={{ color: T.textFaint, fontSize: 11 }}>
+                  No projects match your filter.
+                </p>
+              </div>
+            ) : (
+              filteredAllProjects.map((proj, idx) => {
+                const pColor = statusColor(proj.attendancePct)
+                const mgr = proj.primaryManager
+                const extraMgrs = proj.managers.length - 1
+                const pPct = proj.scheduledShifts
+                  ? (proj.present / proj.scheduledShifts) * 100
+                  : 0
+                const lPct = proj.scheduledShifts
+                  ? (proj.late / proj.scheduledShifts) * 100
+                  : 0
+                const aPct = proj.scheduledShifts
+                  ? (proj.absent / proj.scheduledShifts) * 100
+                  : 0
+
+                return (
+                  <button
+                    key={proj.id}
+                    onClick={() => setSelectedPic(mgr)}
+                    className="w-full text-left px-3 py-2.5 active:opacity-75 transition-all"
+                    style={{
+                      borderBottom:
+                        idx < filteredAllProjects.length - 1
+                          ? `1px solid ${T.divider}`
+                          : "none",
+                      background:
+                        projSortOrder === "WORST" && idx === 0
+                          ? `${RED}08`
+                          : "transparent",
+                    }}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <span
+                        className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 text-[9px] font-black mt-0.5"
+                        style={{
+                          background: `${pColor}18`,
+                          color: pColor,
+                          fontFamily: FPOP,
+                        }}
+                      >
+                        #{idx + 1}
+                      </span>
+
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <p
+                            className="truncate"
+                            style={{
+                              color: T.text,
+                              fontSize: 11,
+                              fontWeight: 900,
+                              fontFamily: FPOP,
+                            }}
+                          >
+                            {proj.name}
+                          </p>
+                        </div>
+
+                        {/* Manager name right underneath project name */}
+                        <div className="flex items-center gap-1.5 mt-0.5">
+                          <img
+                            src={photoFromName(mgr.name)}
+                            alt={mgr.name}
+                            className="w-4 h-4 rounded-full object-cover flex-shrink-0"
+                            style={{ border: `1px solid ${pColor}` }}
+                          />
+                          <p
+                            className="truncate"
+                            style={{
+                              color: T.textSub,
+                              fontSize: 9.5,
+                              fontWeight: 800,
+                            }}
+                          >
+                            Manager: {mgr.name}
+                            {extraMgrs > 0 ? ` (+${extraMgrs} PIC)` : ""}
+                          </p>
+                          <span
+                            className="px-1 rounded text-[7px] font-black flex-shrink-0"
+                            style={{
+                              background: `${ROLE_COLOR[mgr.role]}18`,
+                              color: ROLE_COLOR[mgr.role],
+                            }}
+                          >
+                            {mgr.role}
+                          </span>
+                        </div>
+
+                        <p
+                          className="truncate mt-0.5"
+                          style={{ color: T.textFaint, fontSize: 8 }}
+                        >
+                          {proj.cabang}
+                          {proj.code ? ` · ${proj.code}` : ""} · {proj.activeMp} MP ·{" "}
+                          <span style={{ color: RED, fontWeight: 700 }}>
+                            {proj.absent.toLocaleString()} abs
+                          </span>
+                        </p>
+
+                        <div
+                          className="h-1 rounded-full overflow-hidden flex mt-1.5"
+                          style={{ background: T.inputBg }}
+                        >
+                          <div style={{ width: `${pPct}%`, background: GREEN }} />
+                          <div style={{ width: `${lPct}%`, background: ORANGE }} />
+                          <div style={{ width: `${aPct}%`, background: RED }} />
+                        </div>
+                      </div>
+
+                      <div className="text-right flex-shrink-0 flex items-center gap-1">
+                        <div>
+                          <p
+                            style={{
+                              color: pColor,
+                              fontSize: 13.5,
+                              fontWeight: 900,
+                              fontFamily: FPOP,
+                              lineHeight: 1.05,
+                            }}
+                          >
+                            {proj.attendancePct}%
+                          </p>
+                          <p style={{ color: T.textFaint, fontSize: 7.5 }}>
+                            {statusLabel(proj.attendancePct)}
+                          </p>
+                        </div>
+                        <ChevronRightRoundedIcon
+                          sx={{ fontSize: 14, color: T.textFaint }}
+                        />
+                      </div>
+                    </div>
+                  </button>
+                )
+              })
+            )}
+          </div>
+        </div>
+
+        {selectedPic && (
+          <BodPicDetailModal
+            pic={selectedPic}
+            rankWorst={
+              report.allPicsWorstFirst.findIndex((p) => p.nuc === selectedPic.nuc) + 1
+            }
+            totalPics={report.allPicsWorstFirst.length}
+            dateLabel={dateLabel}
+            onClose={() => setSelectedPic(null)}
+            T={T}
+          />
+        )}
+      </div>
+    )
+  }
 
   return (
     <div
@@ -1833,6 +2309,44 @@ export default function BodBranchAttendanceScreen({
           </span>
         </div>
 
+        {/* Quick Lowest Project Alert Strip */}
+        {report.worstProject && (
+          <button
+            onClick={() => setShowAllProjectReporting(true)}
+            className="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 active:opacity-80 transition-all"
+            style={{
+              background: `${RED}10`,
+              border: `1px solid ${RED}30`,
+            }}
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <WorkRoundedIcon sx={{ fontSize: 15, color: RED }} />
+              <div className="min-w-0">
+                <p className="truncate" style={{ color: T.text, fontSize: 9.5, fontWeight: 900 }}>
+                  Lowest Project:{" "}
+                  <span style={{ color: RED }}>{report.worstProject.name}</span>
+                </p>
+                <p className="truncate" style={{ color: T.textSub, fontSize: 8.5, fontWeight: 700 }}>
+                  Manager: {report.worstProject.primaryManager.name} · {report.worstProject.cabang}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-1 flex-shrink-0">
+              <span
+                style={{
+                  color: RED,
+                  fontSize: 12.5,
+                  fontWeight: 900,
+                  fontFamily: FPOP,
+                }}
+              >
+                {report.worstProject.attendancePct}%
+              </span>
+              <ChevronRightRoundedIcon sx={{ fontSize: 14, color: RED }} />
+            </div>
+          </button>
+        )}
+
         {/* ── 2. National Executive Summary Donut ── */}
         <div
           className="p-3 rounded-2xl flex items-center gap-3"
@@ -2003,6 +2517,150 @@ export default function BodBranchAttendanceScreen({
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* ── 3B. Lowest Projects Spotlight + All Project Reporting CTA ── */}
+        <div
+          className="p-3 rounded-2xl"
+          style={{ background: T.card, border: `1px solid ${T.cardBorder}` }}
+        >
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <WorkRoundedIcon sx={{ fontSize: 15, color: RED }} />
+              <div className="min-w-0">
+                <p
+                  className="truncate"
+                  style={{
+                    color: T.text,
+                    fontSize: 12,
+                    fontWeight: 900,
+                    fontFamily: FPOP,
+                  }}
+                >
+                  Lowest Attendance Projects
+                </p>
+                <p style={{ color: T.textFaint, fontSize: 8.5 }}>
+                  Worst projects & assigned Manager below each site
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => setShowAllProjectReporting(true)}
+              className="flex items-center gap-0.5 px-2.5 py-1 rounded-full flex-shrink-0 active:opacity-75"
+              style={{
+                background: `${ORANGE}18`,
+                border: `1px solid ${ORANGE}35`,
+                color: ORANGE,
+                fontSize: 8.5,
+                fontWeight: 900,
+              }}
+            >
+              All Project Reporting
+              <ChevronRightRoundedIcon sx={{ fontSize: 12 }} />
+            </button>
+          </div>
+
+          <div
+            className="rounded-xl overflow-hidden"
+            style={{ border: `1px solid ${T.cardBorder}` }}
+          >
+            {report.allProjectsWorstFirst.slice(0, 4).map((proj, idx) => {
+              const pColor = statusColor(proj.attendancePct)
+              const mgr = proj.primaryManager
+              const extraMgrs = proj.managers.length - 1
+              return (
+                <button
+                  key={proj.id}
+                  onClick={() => setSelectedPic(mgr)}
+                  className="w-full text-left flex items-center gap-2.5 px-2.5 py-2 active:opacity-75 transition-all"
+                  style={{
+                    borderBottom:
+                      idx < 3 ? `1px solid ${T.divider}` : "none",
+                    background: idx === 0 ? `${RED}08` : "transparent",
+                  }}
+                >
+                  <span
+                    className="w-5 h-5 rounded-lg flex items-center justify-center flex-shrink-0 text-[8.5px] font-black"
+                    style={{
+                      background: `${pColor}18`,
+                      color: pColor,
+                      fontFamily: FPOP,
+                    }}
+                  >
+                    #{idx + 1}
+                  </span>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <p
+                        className="truncate"
+                        style={{
+                          color: T.text,
+                          fontSize: 10.5,
+                          fontWeight: 900,
+                          fontFamily: FPOP,
+                        }}
+                      >
+                        {proj.name}
+                      </p>
+                      {idx === 0 && (
+                        <span
+                          className="px-1 rounded text-[6.5px] font-black flex-shrink-0 uppercase"
+                          style={{ background: RED, color: "white" }}
+                        >
+                          LOWEST
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Manager Name right below Project Name */}
+                    <div className="flex items-center gap-1.5 mt-0.5">
+                      <img
+                        src={photoFromName(mgr.name)}
+                        alt={mgr.name}
+                        className="w-4 h-4 rounded-full object-cover flex-shrink-0"
+                        style={{ border: `1px solid ${pColor}` }}
+                      />
+                      <p
+                        className="truncate"
+                        style={{
+                          color: T.textSub,
+                          fontSize: 8.5,
+                          fontWeight: 800,
+                        }}
+                      >
+                        Manager: {mgr.name}
+                        {extraMgrs > 0 ? ` (+${extraMgrs} PIC)` : ""}
+                      </p>
+                    </div>
+
+                    <p style={{ color: T.textFaint, fontSize: 7.5, marginTop: 1 }}>
+                      {proj.cabang} · {proj.activeMp} MP ·{" "}
+                      <span style={{ color: RED, fontWeight: 700 }}>
+                        {proj.absent.toLocaleString()} absent
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="text-right flex-shrink-0 flex items-center gap-0.5">
+                    <span
+                      style={{
+                        color: pColor,
+                        fontSize: 13,
+                        fontWeight: 900,
+                        fontFamily: FPOP,
+                      }}
+                    >
+                      {proj.attendancePct}%
+                    </span>
+                    <ChevronRightRoundedIcon
+                      sx={{ fontSize: 13, color: T.textFaint }}
+                    />
+                  </div>
+                </button>
+              )
+            })}
           </div>
         </div>
 
