@@ -1647,6 +1647,27 @@ export default function BodBranchAttendanceScreen({
     return picSortOrder === "WORST" ? base : [...base].reverse()
   }, [report.allPicsWorstFirst, picBranchFilter, picSearch, picSortOrder])
 
+  const filteredAllProjects = useMemo(() => {
+    const q = projSearch.trim().toLowerCase()
+    const base = report.allProjectsWorstFirst.filter((p) => {
+      if (projBranchFilter !== "ALL" && p.cabang !== projBranchFilter) {
+        return false
+      }
+      if (!q) return true
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.cabang.toLowerCase().includes(q) ||
+        (p.code ?? "").toLowerCase().includes(q) ||
+        p.managers.some(
+          (m) =>
+            m.name.toLowerCase().includes(q) ||
+            m.nuc.toLowerCase().includes(q),
+        )
+      )
+    })
+    return projSortOrder === "WORST" ? base : [...base].reverse()
+  }, [report.allProjectsWorstFirst, projBranchFilter, projSearch, projSortOrder])
+
   if (showAllPicsReporting) {
     const worstInPicFilter =
       filteredAllPics.length > 0
@@ -1975,27 +1996,6 @@ export default function BodBranchAttendanceScreen({
       </div>
     )
   }
-
-  const filteredAllProjects = useMemo(() => {
-    const q = projSearch.trim().toLowerCase()
-    const base = report.allProjectsWorstFirst.filter((p) => {
-      if (projBranchFilter !== "ALL" && p.cabang !== projBranchFilter) {
-        return false
-      }
-      if (!q) return true
-      return (
-        p.name.toLowerCase().includes(q) ||
-        p.cabang.toLowerCase().includes(q) ||
-        (p.code ?? "").toLowerCase().includes(q) ||
-        p.managers.some(
-          (m) =>
-            m.name.toLowerCase().includes(q) ||
-            m.nuc.toLowerCase().includes(q),
-        )
-      )
-    })
-    return projSortOrder === "WORST" ? base : [...base].reverse()
-  }, [report.allProjectsWorstFirst, projBranchFilter, projSearch, projSortOrder])
 
   if (showAllProjectReporting) {
     const worstInFiltered =
