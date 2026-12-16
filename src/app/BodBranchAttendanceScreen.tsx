@@ -19,7 +19,6 @@ import ExpandMoreRoundedIcon from "@/icons/ExpandMoreRounded"
 import CalendarMonthRoundedIcon from "@/icons/CalendarMonthRounded"
 import TodayRoundedIcon from "@/icons/TodayRounded"
 import WarningRoundedIcon from "@/icons/WarningRounded"
-import CheckCircleRoundedIcon from "@/icons/CheckCircleRounded"
 import EmojiEventsRoundedIcon from "@/icons/EmojiEventsRounded"
 import GroupsRoundedIcon from "@/icons/GroupsRounded"
 import LocationCityRoundedIcon from "@/icons/LocationCityRounded"
@@ -30,6 +29,7 @@ import CloseRoundedIcon from "@/icons/CloseRounded"
 import WhatsAppIcon from "@/icons/WhatsApp"
 import TrendingDownRoundedIcon from "@/icons/TrendingDownRounded"
 import WorkRoundedIcon from "@/icons/WorkRounded"
+import SwapVertRoundedIcon from "@/icons/SwapVertRounded"
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 export type BodDateMode = "today" | "month" | "single" | "range"
@@ -1536,12 +1536,15 @@ export default function BodBranchAttendanceScreen({
   const [rangeEnd, setRangeEnd] = useState<string>(BOD_TODAY_ISO)
   const [expandedBranches, setExpandedBranches] = useState<Record<string, boolean>>({})
   const [searchQuery, setSearchQuery] = useState("")
-  const [showAllPicsRank, setShowAllPicsRank] = useState(false)
   const [selectedPic, setSelectedPic] = useState<BodPicReport | null>(null)
   const [showAllProjectReporting, setShowAllProjectReporting] = useState(false)
   const [projBranchFilter, setProjBranchFilter] = useState<string>("ALL")
   const [projSearch, setProjSearch] = useState("")
   const [projSortOrder, setProjSortOrder] = useState<"WORST" | "BEST">("WORST")
+  const [showAllPicsReporting, setShowAllPicsReporting] = useState(false)
+  const [picBranchFilter, setPicBranchFilter] = useState<string>("ALL")
+  const [picSearch, setPicSearch] = useState("")
+  const [picSortOrder, setPicSortOrder] = useState<"WORST" | "BEST">("WORST")
 
   const { effectiveStart, effectiveEnd } = useMemo(() => {
     if (dateMode === "today") {
@@ -1624,9 +1627,354 @@ export default function BodBranchAttendanceScreen({
     el?.scrollIntoView({ behavior: "smooth", block: "center" })
   }
 
-  const picRankSlice = showAllPicsRank
-    ? report.allPicsWorstFirst
-    : report.allPicsWorstFirst.slice(0, 5)
+  const picRankSlice = report.allPicsWorstFirst.slice(0, 5)
+
+  const filteredAllPics = useMemo(() => {
+    const q = picSearch.trim().toLowerCase()
+    const base = report.allPicsWorstFirst.filter((p) => {
+      if (picBranchFilter !== "ALL" && p.cabang !== picBranchFilter) {
+        return false
+      }
+      if (!q) return true
+      return (
+        p.name.toLowerCase().includes(q) ||
+        p.nuc.toLowerCase().includes(q) ||
+        p.cabang.toLowerCase().includes(q) ||
+        p.supervisorName.toLowerCase().includes(q) ||
+        p.worstProject.toLowerCase().includes(q)
+      )
+    })
+    return picSortOrder === "WORST" ? base : [...base].reverse()
+  }, [report.allPicsWorstFirst, picBranchFilter, picSearch, picSortOrder])
+
+  if (showAllPicsReporting) {
+    const worstInPicFilter =
+      filteredAllPics.length > 0
+        ? [...filteredAllPics].sort(
+            (a, b) => a.attendancePct - b.attendancePct,
+          )[0]
+        : null
+
+    return (
+      <div
+        style={{
+          background: T.bg,
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        {/* Header - Same theme as All Project Reporting (WORST -> BEST) */}
+        <div
+          className="flex-shrink-0"
+          style={{ background: T.card, borderBottom: `1px solid ${T.cardBorder}` }}
+        >
+          <BatikBand height={10} opacity={0.85} />
+          <div className="px-4 pt-2.5 pb-2.5 flex items-center gap-2.5">
+            <button
+              onClick={() => setShowAllPicsReporting(false)}
+              className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+              style={{ background: T.inputBg }}
+            >
+              <ChevronLeftRoundedIcon sx={{ fontSize: 20, color: T.textSub }} />
+            </button>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-1.5">
+                <p
+                  className="truncate"
+                  style={{
+                    color: T.text,
+                    fontSize: 15,
+                    fontWeight: 900,
+                    fontFamily: FPOP,
+                  }}
+                >
+                  All PIC Manager Reporting
+                </p>
+                <span
+                  className="px-1.5 py-0.5 rounded text-[7.5px] font-black uppercase flex-shrink-0"
+                  style={{
+                    background: picSortOrder === "WORST" ? `${RED}18` : `${GREEN}18`,
+                    color: picSortOrder === "WORST" ? RED : GREEN,
+                  }}
+                >
+                  {picSortOrder === "WORST" ? "Worst → Best" : "Best → Worst"}
+                </span>
+              </div>
+              <p style={{ color: T.textFaint, fontSize: 9.5 }}>
+                {dateLabel} · {filteredAllPics.length} PICs · Direct BOD comparison
+              </p>
+            </div>
+            <button
+              onClick={() =>
+                setPicSortOrder((o) => (o === "WORST" ? "BEST" : "WORST"))
+              }
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[8.5px] font-black flex-shrink-0"
+              style={{ background: `${ORANGE}15`, color: ORANGE }}
+            >
+              <SwapVertRoundedIcon sx={{ fontSize: 12, color: ORANGE }} />
+              {picSortOrder === "WORST" ? "Worst ↑" : "Best ↓"}
+            </button>
+          </div>
+
+          {/* Search & Branch Filter Pills */}
+          <div className="px-4 pb-2.5 space-y-2">
+            <div
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl"
+              style={{ background: T.inputBg, border: `1px solid ${T.cardBorder}` }}
+            >
+              <SearchRoundedIcon sx={{ fontSize: 15, color: T.textFaint }} />
+              <input
+                type="text"
+                value={picSearch}
+                onChange={(e) => setPicSearch(e.target.value)}
+                placeholder="Search PIC manager, NUC, Atasan, or branch..."
+                className="flex-1 bg-transparent outline-none"
+                style={{ color: T.text, fontSize: 11 }}
+              />
+              {picSearch && (
+                <button onClick={() => setPicSearch("")}>
+                  <CloseRoundedIcon sx={{ fontSize: 14, color: T.textFaint }} />
+                </button>
+              )}
+            </div>
+
+            <div
+              className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
+              style={{ scrollbarWidth: "none" }}
+            >
+              {["ALL", ...report.branches.map((b) => b.cabang)].map((br) => {
+                const active = picBranchFilter === br
+                return (
+                  <button
+                    key={br}
+                    onClick={() => setPicBranchFilter(br)}
+                    className="px-2.5 py-1 rounded-full text-[9px] font-extrabold whitespace-nowrap flex-shrink-0 transition-all"
+                    style={{
+                      background: active ? ORANGE : T.inputBg,
+                      color: active ? "white" : T.textSub,
+                    }}
+                  >
+                    {br === "ALL" ? "All Branches" : br}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Scrollable All PIC List */}
+        <div
+          className="flex-1 overflow-y-auto px-4 pt-3 pb-8 space-y-2.5"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {worstInPicFilter && (
+            <button
+              onClick={() => setSelectedPic(worstInPicFilter)}
+              className="w-full text-left p-3 rounded-2xl active:scale-[0.99] transition-all"
+              style={{
+                background: `linear-gradient(135deg, ${RED}15 0%, ${ORANGE}08 100%)`,
+                border: `1.5px solid ${RED}40`,
+              }}
+            >
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <span
+                  className="px-1.5 py-0.5 rounded text-[7.5px] font-black uppercase"
+                  style={{ background: RED, color: "white" }}
+                >
+                  #1 Worst PIC in Filter
+                </span>
+                <span
+                  style={{
+                    color: RED,
+                    fontSize: 16,
+                    fontWeight: 900,
+                    fontFamily: FPOP,
+                  }}
+                >
+                  {worstInPicFilter.attendancePct}%
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <img
+                  src={photoFromName(worstInPicFilter.name)}
+                  alt={worstInPicFilter.name}
+                  className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+                  style={{ border: `1.5px solid ${RED}` }}
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <p
+                      className="truncate"
+                      style={{
+                        color: T.text,
+                        fontSize: 12,
+                        fontWeight: 900,
+                        fontFamily: FPOP,
+                      }}
+                    >
+                      {worstInPicFilter.name}
+                    </p>
+                    <span
+                      className="px-1 rounded text-[7px] font-black flex-shrink-0"
+                      style={{
+                        background: `${ROLE_COLOR[worstInPicFilter.role]}18`,
+                        color: ROLE_COLOR[worstInPicFilter.role],
+                      }}
+                    >
+                      {worstInPicFilter.role}
+                    </span>
+                  </div>
+                  <p className="truncate" style={{ color: T.textSub, fontSize: 9, fontWeight: 700 }}>
+                    {worstInPicFilter.nuc} · {worstInPicFilter.cabang} · Sup: {worstInPicFilter.supervisorName}
+                  </p>
+                </div>
+              </div>
+            </button>
+          )}
+
+          <div
+            className="rounded-2xl overflow-hidden"
+            style={{ background: T.card, border: `1px solid ${T.cardBorder}` }}
+          >
+            {filteredAllPics.length === 0 ? (
+              <div className="py-10 text-center">
+                <p style={{ color: T.textFaint, fontSize: 11 }}>
+                  No PIC managers match your filter.
+                </p>
+              </div>
+            ) : (
+              filteredAllPics.map((pic, idx) => {
+                const c = statusColor(pic.attendancePct)
+                const rCol = ROLE_COLOR[pic.role]
+                const pPct = pic.scheduledShifts
+                  ? (pic.present / pic.scheduledShifts) * 100
+                  : 0
+                const lPct = pic.scheduledShifts
+                  ? (pic.late / pic.scheduledShifts) * 100
+                  : 0
+                const aPct = pic.scheduledShifts
+                  ? (pic.absent / pic.scheduledShifts) * 100
+                  : 0
+
+                return (
+                  <button
+                    key={pic.nuc}
+                    onClick={() => setSelectedPic(pic)}
+                    className="w-full text-left px-3 py-2.5 active:opacity-75 transition-all"
+                    style={{
+                      borderBottom:
+                        idx < filteredAllPics.length - 1
+                          ? `1px solid ${T.divider}`
+                          : "none",
+                      background:
+                        picSortOrder === "WORST" && idx === 0
+                          ? `${RED}08`
+                          : "transparent",
+                    }}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <span
+                        className="w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 text-[9px] font-black mt-1"
+                        style={{
+                          background: `${c}18`,
+                          color: c,
+                          fontFamily: FPOP,
+                        }}
+                      >
+                        #{idx + 1}
+                      </span>
+
+                      <img
+                        src={photoFromName(pic.name)}
+                        alt={pic.name}
+                        className="w-9 h-9 rounded-full object-cover flex-shrink-0 mt-0.5"
+                        style={{ border: `1.5px solid ${c}` }}
+                      />
+
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <p
+                            className="truncate"
+                            style={{
+                              color: T.text,
+                              fontSize: 11,
+                              fontWeight: 900,
+                              fontFamily: FPOP,
+                            }}
+                          >
+                            {pic.name}
+                          </p>
+                          <span
+                            className="px-1 rounded text-[7px] font-black flex-shrink-0"
+                            style={{ background: `${rCol}18`, color: rCol }}
+                          >
+                            {pic.role}
+                          </span>
+                        </div>
+                        <p className="truncate" style={{ color: T.textSub, fontSize: 8.5, fontWeight: 700 }}>
+                          {pic.nuc} · Sup: {pic.supervisorName}
+                        </p>
+                        <p className="truncate mt-0.5" style={{ color: T.textFaint, fontSize: 8 }}>
+                          {pic.cabang} · {pic.projectCount} Projects · {pic.activeMp.toLocaleString()} MP ·{" "}
+                          <span style={{ color: RED, fontWeight: 700 }}>
+                            {pic.absent.toLocaleString()} abs
+                          </span>
+                        </p>
+                        <div
+                          className="h-1 rounded-full overflow-hidden flex mt-1.5"
+                          style={{ background: T.inputBg }}
+                        >
+                          <div style={{ width: `${pPct}%`, background: GREEN }} />
+                          <div style={{ width: `${lPct}%`, background: ORANGE }} />
+                          <div style={{ width: `${aPct}%`, background: RED }} />
+                        </div>
+                      </div>
+
+                      <div className="text-right flex-shrink-0 flex items-center gap-1">
+                        <div>
+                          <p
+                            style={{
+                              color: c,
+                              fontSize: 13.5,
+                              fontWeight: 900,
+                              fontFamily: FPOP,
+                              lineHeight: 1.05,
+                            }}
+                          >
+                            {pic.attendancePct}%
+                          </p>
+                          <p style={{ color: T.textFaint, fontSize: 7.5 }}>
+                            {statusLabel(pic.attendancePct)}
+                          </p>
+                        </div>
+                        <ChevronRightRoundedIcon
+                          sx={{ fontSize: 14, color: T.textFaint }}
+                        />
+                      </div>
+                    </div>
+                  </button>
+                )
+              })
+            )}
+          </div>
+        </div>
+
+        {selectedPic && (
+          <BodPicDetailModal
+            pic={selectedPic}
+            rankWorst={
+              report.allPicsWorstFirst.findIndex((p) => p.nuc === selectedPic.nuc) + 1
+            }
+            totalPics={report.allPicsWorstFirst.length}
+            dateLabel={dateLabel}
+            onClose={() => setSelectedPic(null)}
+            T={T}
+          />
+        )}
+      </div>
+    )
+  }
 
   const filteredAllProjects = useMemo(() => {
     const q = projSearch.trim().toLowerCase()
@@ -1711,10 +2059,11 @@ export default function BodBranchAttendanceScreen({
               onClick={() =>
                 setProjSortOrder((o) => (o === "WORST" ? "BEST" : "WORST"))
               }
-              className="px-2.5 py-1 rounded-full text-[8.5px] font-black flex-shrink-0"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[8.5px] font-black flex-shrink-0"
               style={{ background: `${ORANGE}15`, color: ORANGE }}
             >
-              {projSortOrder === "WORST" ? "Sort: Worst ↑" : "Sort: Best ↓"}
+              <SwapVertRoundedIcon sx={{ fontSize: 12, color: ORANGE }} />
+              {projSortOrder === "WORST" ? "Worst ↑" : "Best ↓"}
             </button>
           </div>
 
@@ -2988,13 +3337,16 @@ export default function BodBranchAttendanceScreen({
               </div>
             </div>
             <button
-              onClick={() => setShowAllPicsRank((v) => !v)}
-              className="px-2 py-1 rounded-full text-[8.5px] font-black"
-              style={{ background: `${ORANGE}15`, color: ORANGE }}
+              onClick={() => setShowAllPicsReporting(true)}
+              className="flex items-center gap-0.5 px-2.5 py-1 rounded-full text-[8.5px] font-black flex-shrink-0 active:opacity-75"
+              style={{
+                background: `${ORANGE}18`,
+                border: `1px solid ${ORANGE}35`,
+                color: ORANGE,
+              }}
             >
-              {showAllPicsRank
-                ? "Top 5 Worst"
-                : `Show All (${report.allPicsWorstFirst.length})`}
+              Show All ({report.allPicsWorstFirst.length})
+              <ChevronRightRoundedIcon sx={{ fontSize: 12 }} />
             </button>
           </div>
 

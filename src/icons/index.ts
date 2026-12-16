@@ -93,6 +93,7 @@ export { default as SearchRoundedIcon, SearchRoundedIcon } from "./SearchRounded
 export { default as SendRoundedIcon, SendRoundedIcon } from "./SendRounded"
 export { default as StarRoundedIcon, StarRoundedIcon } from "./StarRounded"
 export { default as SwapHorizRoundedIcon, SwapHorizRoundedIcon } from "./SwapHorizRounded"
+export { default as SwapVertRoundedIcon, SwapVertRoundedIcon } from "./SwapVertRounded"
 export { default as TodayRoundedIcon, TodayRoundedIcon } from "./TodayRounded"
 export { default as TrendingDownRoundedIcon, TrendingDownRoundedIcon } from "./TrendingDownRounded"
 export { default as TrendingUpRoundedIcon, TrendingUpRoundedIcon } from "./TrendingUpRounded"
